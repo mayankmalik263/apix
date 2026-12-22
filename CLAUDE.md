@@ -31,6 +31,14 @@ immutability, or anything a MoSPI judge would ask us to defend.
 
 ## Change log
 
+- **2026-12-22 (booking curve text):** Mayank asked to rewrite this README section from all 41 days of fares. It said
+  that early booking did not get cheaper (8 Sep only). Now: T+45 was cheapest on 26 of 41 days, and the curve changed
+  between October and December. Calculated with the project's own parser and median rule; the fare count (202,877)
+  and the 16 Dec cells match the live dashboard.
+
+- **2026-12-22 (new README pictures):** Four new screenshots from the live site (119.28, 16 Dec) in
+  `assets/screenshots/`. `README.md`: alt texts, date and API example follow them.
+
 - **2026-12-22 (level with `apix-airfare-index`):** Copied the remaining files from that repo: README with screenshots,
   LICENSE, wording, `cli.py` fix, Vercel support files. Kept here: the live data, the daily job, the collector, the
   registry, `TEAM/` and the team credits.

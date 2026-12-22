@@ -37,7 +37,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/screenshots/01-index.webp" alt="APIx dashboard: the airfare index at 94.26, a map of six routes, and each route's change">
+  <img src="assets/screenshots/01-index.webp" alt="APIx dashboard: the airfare index at 119.28, a map of six routes, and each route's change">
 </p>
 
 ---
@@ -71,59 +71,52 @@ how far ahead you book. A monthly national average can't see any of that.
 
 ## 📈 The booking curve
 
-Fares are supposed to get cheaper the earlier you book. Ours didn't.
+On most days, the earliest window was the cheapest: 45 days before departure.
 
-Median fare across all six routes, at each booking window, on 2026-09-08:
+Median fare across all six routes, at each booking window, over all 41 days with
+fares (3 September to 16 December 2026, 202,877 fares):
 
 ```
-   14.8k |     *
-         |      .
-         |       .
-   13.5k |        ..
-         |          .
-         |           .
-   12.1k |            .
-         |             .                                          .*
-         |              ..                                      ..
-   10.8k |                .                                   ..
-         |                 .       ......*..                ..
-         |                  *......         ....          ..
-    9.5k |                                      ....    ..
-    9.0k |                                          ..*.
-         +------------------------------------------------------------
-           T+1          T+7          T+14         T+21         T+45
+   T+1    ████████████████████████████████████  ₹18,244
+   T+7    █████████████████████████████         ₹14,486
+   T+14   █████████████████████████             ₹12,906
+   T+21   ████████████████████████████          ₹14,201
+   T+45   ███████████████████████               ₹11,478
 ```
 
-- **T+1 costs the most:** ₹14,781, a 63.4% premium over the cheapest window.
-- **T+21 is the floor:** ₹9,043, the same three-week window the official CPI uses
-  for domestic airfare collection.
-- **Booking earlier costs more again:** ₹11,595 at T+45, up 28.2% from the floor,
-  on 5 of the 6 routes.
+- **T+1 costs the most:** it was the dearest window on 36 of 41 days. On a typical
+  day it cost 62.6% more than the cheapest window.
+- **T+45 is the floor:** it was the cheapest window on 26 of 41 days, and it has the
+  lowest median on all six routes.
+- **T+21 is not the floor:** T+45 cost less than T+21 on 36 of 41 days. The official
+  CPI collects domestic airfares at T+21.
+- **The curve moves:** in October, T+7 or T+14 was cheapest on 9 of 11 days. In
+  December, T+45 was cheapest on all 15 days.
 
-Airlines hold inventory back in long-range fare buckets, so the cheapest moment
-sits in the middle rather than as early as possible. A monthly average flattens
-that shape completely.
+A monthly average flattens that shape completely.
 
 <details>
-<summary><b>Route by route, 2026-09-08</b></summary>
+<summary><b>Route by route, all 41 days</b></summary>
 
-| Route | T+1 | T+7 | T+14 | T+21 | T+45 | T+45 vs T+21 |
-|:---|---:|---:|---:|---:|---:|:---|
-| **BLR-HYD** | ₹17,511 | ₹6,282 | **₹5,673** | ₹5,913 | ₹6,543 | rebounds +10.7% |
-| **BOM-BLR** | ₹15,727 | ₹10,825 | ₹8,646 | **₹7,967** | ₹9,364 | rebounds +17.5% |
-| **DEL-BLR** | ₹14,210 | ₹14,180 | ₹12,939 | **₹12,041** | ₹13,826 | rebounds +14.8% |
-| **DEL-BOM** | ₹14,630 | **₹7,730** | ₹8,362 | ₹9,164 | ₹8,666 | keeps falling (-5.4%) |
-| **DEL-CCU** | ₹12,435 | ₹9,392 | ₹13,278 | **₹8,922** | ₹18,057 | rebounds +102.4% |
-| **MAA-DEL** | ₹14,932 | ₹12,976 | **₹12,520** | ₹12,520 | ₹16,177 | rebounds +29.2% |
-| **All six, median** | ₹14,781 | ₹10,108 | ₹10,583 | **₹9,043** | ₹11,595 | rebounds +28.2% |
+| Route | T+1 | T+7 | T+14 | T+21 | T+45 | T+45 vs T+21 | Days T+45 was cheapest |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| **BLR-HYD** | ₹13,950 | ₹10,678 | ₹9,775 | ₹10,476 | **₹6,193** | -40.9% | 32 of 41 |
+| **BOM-BLR** | ₹15,301 | ₹14,693 | ₹12,590 | ₹13,949 | **₹11,566** | -17.1% | 24 of 41 |
+| **DEL-BLR** | ₹25,854 | ₹15,984 | ₹14,729 | ₹15,378 | **₹13,718** | -10.8% | 23 of 41 |
+| **DEL-BOM** | ₹22,577 | ₹12,080 | ₹9,839 | ₹11,720 | **₹9,643** | -17.7% | 20 of 41 |
+| **DEL-CCU** | ₹19,630 | ₹16,968 | ₹16,238 | ₹15,105 | **₹11,789** | -22.0% | 33 of 41 |
+| **MAA-DEL** | ₹16,303 | ₹14,966 | ₹14,988 | ₹14,712 | **₹12,694** | -13.7% | 31 of 41 |
+| **All six, median** | ₹18,244 | ₹14,486 | ₹12,906 | ₹14,201 | **₹11,478** | -19.2% | 26 of 41 |
 
-Cheapest window per route in bold. Every figure is a `gold_cell_median` value,
-and each one can be walked back to its stored payload from the dashboard.
+Cheapest window per route in bold. Each figure is the median, over the 41 days, of
+the daily `gold_cell_median` values. The last row first takes the median of the six
+routes on each day.
 
 </details>
 
-*Observed, not asserted: six routes and a few days of live collection. This is
-what our data shows, not a law about airfares.*
+*Observed, not asserted: six routes, one source and 41 days, with gaps. On any one
+day the five windows are five different travel dates, so holidays and season are part
+of these numbers. This is what our data shows, not a law about airfares.*
 
 ---
 
@@ -131,13 +124,13 @@ what our data shows, not a law about airfares.*
 
 <table>
   <tr>
-    <td width="33%" valign="top"><img src="assets/screenshots/02-when-to-book.webp" alt="APIx booking curve for Delhi to Mumbai: cheapest 7 days before departure at ₹7,730"><br><b>When to book.</b> The cheapest day for each route.</td>
+    <td width="33%" valign="top"><img src="assets/screenshots/02-when-to-book.webp" alt="APIx booking curve for Delhi to Mumbai: cheapest 21 days before departure at ₹8,956"><br><b>When to book.</b> The cheapest day for each route.</td>
     <td width="33%" valign="top"><img src="assets/screenshots/03-price-trail.webp" alt="APIx fare grid of 30 prices, with one price traced back to its stored page and SHA-256"><br><b>Price trail.</b> One price, back to its stored page and SHA-256.</td>
     <td width="33%" valign="top"><img src="assets/screenshots/04-data-quality.webp" alt="APIx data quality page: the seven statuses with row counts, and flagged fares"><br><b>Data quality.</b> Seven statuses, and why a cell is empty.</td>
   </tr>
 </table>
 
-Fares shown are from 8 September 2026.
+Fares shown are from 16 December 2026.
 
 ---
 
@@ -230,16 +223,16 @@ Every data endpoint is mounted twice: **open** under `/public` (rate-limited, no
 key) and **keyed** under `/v1` (attributable, scoped, revocable).
 
 ```bash
-curl https://<your-deployment>/public/apix/latest
+curl https://apix-fz3l.onrender.com/public/apix/latest
 ```
 
 ```json
 {
   "available": true,
   "source_class": "LIVE",
-  "observation_date": "2026-09-08",
-  "apix": 94.2633,
-  "change_pct": -7.8016,
+  "observation_date": "2026-12-16",
+  "apix": 119.2819,
+  "change_pct": 3.4003,
   "coverage": 1.0,
   "n_expected": 30,
   "n_observed": 30,
