@@ -94,6 +94,7 @@ class CleartripAdapter(SourceAdapter):
 
         captured: dict[str, str] = {}
         status_code: dict[str, int] = {}
+        refused: dict[str, int] = {}
 
         try:
             with sync_playwright() as p:
@@ -112,6 +113,8 @@ class CleartripAdapter(SourceAdapter):
                         if FARE_API_MARKER in resp.url and resp.status == 200:
                             captured["body"] = resp.text()
                             status_code["code"] = resp.status
+                        elif FARE_API_MARKER in resp.url and resp.status in (401, 403, 429):
+                            refused["code"] = resp.status
                     except Exception:
                         pass
 
@@ -127,6 +130,16 @@ class CleartripAdapter(SourceAdapter):
                 browser.close()
 
             if not captured:
+                # The page itself loads (HTTP 200) while its fare API refuses us,
+                # so the refusal is only visible on that one response.
+                if refused:
+                    return RawResponse(
+                        fetch_status=ObsStatus.BLOCKED,
+                        http_status=refused["code"],
+                        error_detail=f"fare API refused the request with HTTP {refused['code']}; "
+                                     "not bypassed by design",
+                        **common,
+                    )
                 if any(w in head for w in ("captcha", "are you a human",
                                            "access denied", "unusual traffic",
                                            "verify you are")):

@@ -18,6 +18,7 @@ from datetime import date
 
 from apix.collect import bronze
 from apix.collect.base import RawResponse
+from apix.collect.runner import collect_day
 from apix.vocab import ObsStatus, SourceClass
 
 DAY = date(2026, 9, 8)
@@ -59,3 +60,29 @@ def test_two_failure_reasons_for_one_cell_both_survive():
             "VALUES (?,?,?,?,?,?,?,?)", (*row, status, cls))
     kept = {r[0] for r in conn.execute("SELECT status FROM silver_fare_observation")}
     assert kept == {"SOURCE_DISALLOWED", "FETCH_FAIL"}
+
+
+class _Refusing:
+    source_id = "testsrc"
+    source_class = SourceClass.LIVE
+
+    def __init__(self, answers):
+        self.answers, self.asked = answers, 0
+
+    def search(self, route_code, window_days, observation_date):
+        self.asked += 1
+        return _resp(window_days, self.answers[min(self.asked, len(self.answers)) - 1])
+
+
+def test_a_refusing_source_is_left_alone_and_every_cell_is_still_recorded(tmp_path, monkeypatch):
+    monkeypatch.setattr(bronze, "BRONZE_DIR", tmp_path)
+    no, ok = ObsStatus.BLOCKED, ObsStatus.OK
+
+    refusing = _Refusing([no])
+    s = collect_day(refusing, DAY, enforce_gate=False, resume=False, throttle=False)
+    assert (refusing.asked, s.by_status) == (3, {"BLOCKED": 30})
+
+    # A success in between resets the count: only refusals in a row stop the run.
+    flaky = _Refusing([no, no, ok, no, no, ok])
+    s = collect_day(flaky, DAY, enforce_gate=False, resume=False, throttle=False)
+    assert (flaky.asked, s.by_status) == (30, {"BLOCKED": 4, "OK": 26})

@@ -74,6 +74,9 @@ def test_published_index_matches_a_hand_recomputation():
     assert published, "no LIVE index published yet"
 
     for day, engine_value in published:
+        if engine_value is None:   # no index is right only when there are no fares
+            assert not _cell_medians(conn, day), day
+            continue
         assert _apix_by_hand(conn, day) == pytest.approx(engine_value, abs=1e-3), day
 
 

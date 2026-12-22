@@ -25,10 +25,15 @@ immutability, or anything a MoSPI judge would ask us to defend.
 
 ## Open items
 
-- The daily collection has stopped at its 45-minute limit on every run since 16 Dec 2026 (22:17 UTC).
-- `tests/test_hand_recompute.py` divides by zero on days with no fares. All 41 days with fares match the hand result.
+- Cleartrip's fare API has refused the collector (HTTP 403) since 17 Dec 2026. It did the same from 10 Sep to 13 Oct,
+  then let it in again. Never disguise the collector. Goibibo refuses too; EaseMyTrip's robots.txt forbids its results
+  page. A licensed fare feed is the lasting answer, and it needs a new index base.
 
 ## Change log
+
+- **2026-12-22 (daily collection):** A 403 from the fare API is now `BLOCKED` (it was `FETCH_FAIL`). The runner stops
+  after 3 refusals in a row and records the other cells without a request, so the day is always published. `collect.yml`:
+  second start at 08:00 IST for skipped dates, 75-minute limit. The hand-recompute test accepts days with no fares.
 
 - **2026-12-22 (new interface):** Replaced `webapp/frontend` with the new look and updated `assets/logo.svg`. The
   measured line now breaks where days have no fares. API, collector and index maths did not change.

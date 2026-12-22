@@ -26,6 +26,11 @@ from apix.config import departure_date, load_basket, load_registry
 from apix.vocab import ObsStatus, SourceClass
 
 
+# A source that refuses this many cells in a row has given its answer for the
+# run. The rest are recorded as BLOCKED without another request.
+MAX_CONSECUTIVE_BLOCKS = 3
+
+
 @dataclass
 class CollectSummary:
     observation_date: date
@@ -110,13 +115,24 @@ def collect_day(
     windows = [w for w in basket.windows
                if not only_windows or w in set(only_windows)]
 
+    blocks = 0
     for route in routes:
         for w in windows:
             if (route.code, w) in already:
                 summary.skipped_existing += 1
                 continue
+            asked = blocks < MAX_CONSECUTIVE_BLOCKS
             try:
-                resp = adapter.search(route.code, w, observation_date)
+                resp = adapter.search(route.code, w, observation_date) if asked else RawResponse(
+                    source_id=adapter.source_id,
+                    source_class=adapter.source_class,
+                    observation_date=observation_date,
+                    route_code=route.code,
+                    window_days=w,
+                    departure_date=departure_date(observation_date, w),
+                    fetch_status=ObsStatus.BLOCKED,
+                    error_detail=f"not requested: the source refused {blocks} cells in a row",
+                )
             except Exception as exc:
                 # An adapter that raises is a bug, but losing the cell is worse
                 # than recording the bug. Write it as a system failure.
@@ -132,10 +148,12 @@ def collect_day(
                 )
             bronze.append(resp)
             summary.written += 1
+            if asked:
+                blocks = blocks + 1 if resp.fetch_status is ObsStatus.BLOCKED else 0
             k = resp.fetch_status.value
             summary.by_status[k] = summary.by_status.get(k, 0) + 1
 
-            if throttle and delay:
+            if asked and throttle and delay:
                 time.sleep(delay)
 
     return summary

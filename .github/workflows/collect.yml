@@ -25,6 +25,10 @@ on:
     # the scheduled time is the intent and every observation records the actual
     # fetch time it was captured at.
     - cron: "30 14 * * *"
+    # Safety net, 08:00 IST. GitHub starts the run above hours late, on either
+    # side of midnight IST, so two runs could share one date and skip the next.
+    # The check job ends this run at once when the date already has fares.
+    - cron: "30 2 * * *"
   workflow_dispatch:
     inputs:
       observation_date:
@@ -42,9 +46,33 @@ permissions:
   contents: write
 
 jobs:
-  collect:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 5
+    env:
+      TZ: Asia/Kolkata
+    outputs:
+      needed: ${{ steps.today.outputs.needed }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: today
+        run: |
+          F="data/seed/$(date +%F)-cleartrip.jsonl.gz"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "$F" ] \
+             && zcat "$F" | grep -c '"fetch_status": "OK"' > /dev/null; then
+            echo "$F already has fares; nothing to do"
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  collect:
+    needs: check
+    if: needs.check.outputs.needed == 'true'
+    runs-on: ubuntu-latest
+    # Two full passes of timeouts take about 45 minutes. The day must still be
+    # packed and published after that, or its record is lost.
+    timeout-minutes: 75
     env:
       PYTHONIOENCODING: utf-8
       TZ: Asia/Kolkata
