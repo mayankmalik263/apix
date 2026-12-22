@@ -28,13 +28,12 @@ from apix.config import DATA_DIR, departure_date, load_basket  # noqa: E402
 
 # Who checks what. Two routes each, ten cells each, thirty a day between them.
 ASSIGNMENT = {
-    "Kritika": ["DEL-BOM", "DEL-BLR"],
-    "Riya": ["BOM-BLR", "DEL-CCU"],
-    "Vidushi": ["BLR-HYD", "MAA-DEL"],
+    "checker1": ["DEL-BOM", "DEL-BLR"],
+    "checker2": ["BOM-BLR", "DEL-CCU"],
+    "checker3": ["BLR-HYD", "MAA-DEL"],
 }
 
-# Presentation is Monday 7 September at 15:00, so Monday's sheet must be
-# filled in the MORNING. There is no second chance at any of these -- a fare
+# Each sheet must be filled on its own day. There is no second chance at any of these -- a fare
 # cannot be looked up after the day has passed.
 #
 # 2 September was available and nobody collected it. That day is permanently

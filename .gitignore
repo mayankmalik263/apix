@@ -5,7 +5,7 @@ __pycache__/
 venv/
 *.egg-info/
 
-# Databases (Bharat's layer builds these locally; never commit a binary DB)
+# Databases (built locally from the seed; never commit a binary DB)
 *.db
 *.db-wal
 *.db-shm
@@ -25,7 +25,7 @@ data/bronze/
 Thumbs.db
 
 # Filled ground-truth sheets are data, not code -- but the blank templates and
-# the combined file ARE tracked, so the team always has something to open.
+# the combined file ARE tracked, so there is always something to open.
 
 # Session signing secret: generated on first run, never committed.
 .apix_secret

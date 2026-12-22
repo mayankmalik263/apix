@@ -1,7 +1,7 @@
 """
 The ten counted runs.
 
-The rule from the team meeting was not "it should work" -- it was ten actual
+The rule is not "it should work" -- it is ten actual
 runs, tallied, with a note of what broke. This script is that tally, so the
 count is a file rather than somebody's memory.
 

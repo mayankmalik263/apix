@@ -45,7 +45,8 @@ KEY_BYTES = 32                      # 256 bits
 # the signing secret
 # ---------------------------------------------------------------------------
 def _secret_path() -> Path:
-    return ROOT / ".apix_secret"
+    # Vercel's bundle is read-only; /tmp is the only writable place.
+    return Path("/tmp/.apix_secret") if os.environ.get("VERCEL") else ROOT / ".apix_secret"
 
 
 def session_secret() -> str:
@@ -54,7 +55,12 @@ def session_secret() -> str:
     Generated on first run rather than shipped. A committed secret is not a
     secret, and a secret that changes every restart logs everybody out on every
     deploy. .gitignore excludes this file.
+
+    APIX_SECRET wins when set: on a serverless host every instance must sign
+    with the same secret, or a cookie from one is rejected by the next.
     """
+    if os.environ.get("APIX_SECRET"):
+        return os.environ["APIX_SECRET"]
     p = _secret_path()
     if p.exists():
         return p.read_text(encoding="utf-8").strip()

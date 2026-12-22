@@ -61,7 +61,7 @@ def main() -> None:
 
     if not DB.exists():
         print(f"No database at {DB}")
-        print("Bharat has not run the loader yet. Ask him, then try again.")
+        print("Run python -m scripts.bootstrap first, then try again.")
         sys.exit(1)
 
     conn = sqlite3.connect(DB)

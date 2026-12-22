@@ -92,8 +92,8 @@ def load_ground_truth(conn: sqlite3.Connection) -> dict:
                 time_checked = (r.get("time_checked") or "").strip()
 
                 # A genuinely untouched template row is skipped. A row where
-                # somebody looked and could not get a fare is NOT: per
-                # TEAM/01 they leave status blank and write why in notes.
+                # somebody looked and could not get a fare is NOT: by the
+                # recording rules they leave status blank and write why in notes.
                 # Dropping those would quietly improve our coverage every
                 # time collection got worse, which is the one thing this
                 # project exists not to do.
@@ -101,7 +101,7 @@ def load_ground_truth(conn: sqlite3.Connection) -> dict:
                     skipped += 1
                     continue
 
-                # TEAM/01: if the site would not load, the checker leaves
+                # Recording rule: if the site would not load, the checker leaves
                 # status empty and notes why. That is a failure on our side,
                 # not a fact about the market, so it must not become SOLD_OUT.
                 if not status:

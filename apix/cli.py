@@ -149,7 +149,7 @@ def _step(n: int, total: int, title: str) -> None:
 def cmd_demo(args) -> int:
     """Everything, in order, with every failure narrated rather than hidden.
 
-    Designed to be watched. If a step fails on stage the demo does not stop --
+    Designed to be watched. If a step fails the demo does not stop --
     it says what failed, shows the status that produced, and carries on. A
     BLOCKED row appearing live is the system working as designed.
     """
@@ -248,10 +248,11 @@ def cmd_useradd(args) -> int:
     import sqlite3
     from pathlib import Path as _P
 
-    from apix.web import auth
+    from apix.config import db_path
+    from webapp.backend import auth
 
     root = _P(__file__).resolve().parents[1]
-    db = root / "apix.db"
+    db = db_path()
     conn = sqlite3.connect(db)
     conn.row_factory = sqlite3.Row
     for f in ("db/schema.sql", "webapp/backend/schema_web.sql"):

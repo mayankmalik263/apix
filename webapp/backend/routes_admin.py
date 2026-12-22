@@ -190,7 +190,11 @@ def access_log(limit: int = 100, user=Depends(require_admin),
 def collect_now(user=Depends(require_admin)):
     """Trigger a collection by hand. Returns immediately; the run happens in a
     thread and its progress shows up in /v1/system/status."""
+    import os
     import threading
+    if os.environ.get("APIX_SCHEDULER", "on").lower() in {"off", "0", "false", "no"}:
+        return JSONResponse({"started": False, "reason": "This deployment is read-only. "
+                             "Collection runs in GitHub Actions, not here."}, 409)
     if scheduler._RUN_LOCK.locked():
         return JSONResponse({"started": False,
                              "reason": "A collection is already running."}, 409)

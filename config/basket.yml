@@ -33,10 +33,10 @@ spec:
 # We have not obtained that dataset yet, so every weight below is null.
 # When weight is null the index engine falls back to EQUAL weights and stamps
 # every affected row with weights_provisional = true. Do not hand-type numbers
-# here to make the flag go away -- the flag is honest and the jury will respect
+# here to make the flag go away -- the flag is honest and a reviewer will respect
 # it more than an invented weight.
 #
-# Owner: Ayush. Source: DGCA monthly traffic reports, city-pair passenger table.
+# Source: DGCA monthly traffic reports, city-pair passenger table.
 # ---------------------------------------------------------------------------
 routes:
   - code: DEL-BOM

@@ -376,7 +376,7 @@ def compute_day(conn, observation_date: str, source_class: str,
         by_route.setdefault(route, []).append(rel)
 
     # Rounded at the point of publication, not during calculation. Index values
-    # are published to 4 decimals; carrying float noise into a number a jury
+    # are published to 4 decimals; carrying float noise into a number a reader
     # reads as "exactly 100" helps nobody.
     route_indices = {r: _round(route_index(v), 4) for r, v in by_route.items()}
 

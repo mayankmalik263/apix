@@ -2,7 +2,7 @@
 Adaptive fare parsing, built on Scrapling's Selector.
 
 WHY THIS EXISTS
-    The problem statement names it directly: "page-structure changes silently
+    The classic scraping failure mode: "page-structure changes silently
     breaking the parser". A CSS selector written against today's markup is a
     time bomb -- the site ships a redesign, the selector matches nothing, and
     the series quietly fills with PARSE_FAIL until somebody notices.

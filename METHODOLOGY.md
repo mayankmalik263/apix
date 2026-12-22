@@ -1,7 +1,7 @@
 # APIx Methodology
 
 **Version 0.1** · 3 September 2026, revised 8 September 2026
-Owner: **Mayank Malik**. Implemented by Bharat in `apix/index/engine.py`.
+Implemented in `apix/index/engine.py`.
 
 > **Independent check.** One day's APIx was recomputed from the Silver rows
 > outside the engine, in a separate script, and compared against the published
@@ -313,7 +313,7 @@ retrospectively, so a discarded payload is a permanently lost day.
 
 ## 11. Stated limitations
 
-Say these before a judge finds them.
+Stated up front, before anyone has to find them.
 
 1. **Two days of real collection** (3 and 4 September 2026). The 91-day history
    is simulated from the model in §12, labelled `SIMULATED` in the database,

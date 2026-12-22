@@ -2,8 +2,8 @@
 -- APIx database schema  ·  SQLite
 -- ===========================================================================
 --
--- This is the file the demo actually runs on. SQLite because it installs
--- nowhere and cannot fail on stage. See db/schema.postgres.sql for the
+-- This is the file the app actually runs on. SQLite because it installs
+-- nowhere and has no service to run. See db/schema.postgres.sql for the
 -- production version and the difference between them.
 --
 -- Seven tables, three layers:
@@ -141,7 +141,7 @@ CREATE INDEX IF NOT EXISTS ix_silver_status
 -- ---------------------------------------------------------------------------
 -- GOLD — the published index. Built from Silver, never from Bronze directly.
 -- ---------------------------------------------------------------------------
--- Three tables because the index is computed in three steps and a jury has to
+-- Three tables because the index is computed in three steps and a reviewer has to
 -- be able to stop at any one of them. gold_apix_daily alone would be a number
 -- nobody could check.
 --
@@ -292,7 +292,7 @@ CREATE TABLE IF NOT EXISTS source_registry (
 
     verdict        TEXT    NOT NULL
                            CHECK (verdict IN ('PERMITTED','DISALLOWED','BLOCKED','UNKNOWN')),
-    reason         TEXT,                   -- in words, quotable on a slide
+    reason         TEXT,                   -- in words, quotable in a report
 
     robots_sha256  TEXT,                   -- the robots.txt we actually read
     http_status    INTEGER,

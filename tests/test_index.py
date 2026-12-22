@@ -1,8 +1,8 @@
 """
 The test that matters: does the engine reproduce a number worked out by hand?
 
-Everything else here is a guard on a rule we make a claim about in front of a
-jury. If one of these fails, a sentence in the pitch has become untrue.
+Everything else here is a guard on a rule the methodology makes a claim about.
+If one of these fails, a sentence in METHODOLOGY.md has become untrue.
 
     python -m pytest tests/ -v
 """

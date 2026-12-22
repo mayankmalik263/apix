@@ -1,4 +1,4 @@
-# APIx — SIH26056
+# APIx — collector + web app
 # python -m playwright install chromium   <- also needed, after pip install
 
 # collection

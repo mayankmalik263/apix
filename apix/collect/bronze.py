@@ -6,7 +6,7 @@ Append-only newline-delimited JSON, one file per observation day per source:
     data/bronze/<observation_date>/<source_id>.jsonl
 
 Deliberately files rather than database rows. Three reasons, all of which are
-answers to questions a jury actually asks:
+answers to questions a reviewer actually asks:
 
 1. Airfare data cannot be collected retrospectively. If the database is
    dropped -- and during a two-day build it will be, several times -- the raw
@@ -103,7 +103,7 @@ def append_many(responses: list[RawResponse]) -> int:
 
 
 def read_day(observation_date: date, source_id: str | None = None) -> Iterator[dict]:
-    """Stream Bronze records back. This is the function Bharat's loader calls.
+    """Stream Bronze records back. This is the function the Silver loader calls.
 
     A malformed line is skipped rather than raising: one corrupt write must not
     make an entire day unreadable.

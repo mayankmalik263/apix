@@ -17,9 +17,11 @@ import csv
 import json
 import re
 import sys
+import os
 from pathlib import Path
 
-MOSPI_DIR = Path(r"D:\SIH 2k26\mospi_cpi")
+# Folder of downloaded CPI annexure CSVs; override with MOSPI_DIR.
+MOSPI_DIR = Path(os.environ.get("MOSPI_DIR", "mospi_cpi"))
 OUT = Path(__file__).resolve().parents[1] / "data" / "mospi_airfare_index.json"
 
 MONTHS = {m: i for i, m in enumerate(

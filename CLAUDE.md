@@ -31,6 +31,10 @@ immutability, or anything a MoSPI judge would ask us to defend.
 
 ## Change log
 
+- **2026-12-22 (level with `apix-airfare-index`):** Copied the remaining files from that repo: README with screenshots,
+  LICENSE, wording, `cli.py` fix, Vercel support files. Kept here: the live data, the daily job, the collector, the
+  registry, `TEAM/` and the team credits.
+
 - **2026-12-22 (daily collection):** A 403 from the fare API is now `BLOCKED` (it was `FETCH_FAIL`). The runner stops
   after 3 refusals in a row and records the other cells without a request, so the day is always published. `collect.yml`:
   second start at 08:00 IST for skipped dates, 75-minute limit. The hand-recompute test accepts days with no fares.

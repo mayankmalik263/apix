@@ -310,8 +310,8 @@ There is none, deliberately. This measures, it does not predict. A model makes
 the number harder to audit, and a statistical office has to defend every figure
 it publishes.
 
-**The problem statement asks for CAPTCHA handling and IP rotation.**
-The same statement also requires robots.txt and terms-of-service compliance.
+**Why no CAPTCHA handling or IP rotation?**
+Because the project also commits to robots.txt and terms-of-service compliance.
 Both cannot hold at once. We built the permission-tiered version and report the
 sources that refuse as a finding about which parts of the market can be observed
 at all.
@@ -350,7 +350,7 @@ the standard treatment is a seven-day moving average published alongside the raw
 series.
 
 **Why SQLite?**
-It is the demo profile — it installs nowhere and cannot fail on stage.
+It installs nowhere and has no service to run beside the app.
 PostgreSQL is the production target and `db/schema.postgres.sql` is what that
 costs: JSONB with a GIN index for the raw archive, `NUMERIC(10,2)` for money
 instead of a float that loses paise, `TIMESTAMPTZ`, the status vocabulary as a

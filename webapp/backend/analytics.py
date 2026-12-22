@@ -1,6 +1,6 @@
 """Aggregations the dashboard and the API both read.
 
-Covers the outputs the problem statement names directly: daily/weekly/monthly
+Covers the outputs an airfare index needs: daily/weekly/monthly
 frequencies, lead-time elasticity, sector heatmaps, and the base/tax/fee split.
 Pure reads — nothing here writes.
 """

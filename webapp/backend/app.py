@@ -23,6 +23,23 @@ from contextlib import asynccontextmanager
 from datetime import date
 from pathlib import Path
 
+if os.environ.get("VERCEL") and not os.environ.get("APIX_DB_PATH"):
+    # Vercel: the bundle is read-only and the database is in WAL mode, which
+    # cannot even be read without a writable directory beside it. Serve a /tmp
+    # copy of the file baked at build time. ponytail: logins, minted keys and
+    # the access log live only as long as this instance; persistent auth needs
+    # a hosted database.
+    import shutil
+    import time
+    _src, _tmp = Path(__file__).resolve().parents[2] / "apix.db", Path("/tmp/apix.db")
+    if _src.exists() and not _tmp.exists():
+        shutil.copyfile(_src, "/tmp/apix.db.part")
+        os.replace("/tmp/apix.db.part", _tmp)
+    os.environ["APIX_DB_PATH"] = str(_tmp)
+    os.environ.setdefault("APIX_SCHEDULER", "off")   # this host never collects
+    os.environ["TZ"] = "Asia/Kolkata"                # "today" is IST, as on Render
+    time.tzset()
+
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, PlainTextResponse, RedirectResponse
 from slowapi import Limiter, _rate_limit_exceeded_handler
@@ -79,7 +96,6 @@ app = FastAPI(
         "A daily, route-level airfare price index built for augmentation of the "
         "Consumer Price Index. Every published value carries its coverage, a "
         "confidence grade, and a lineage path back to the stored payload.\n\n"
-        "**SIH26056 · Ministry of Statistics and Programme Implementation**\n\n"
         "Every endpoint below is documented under `/v1`, which needs an API key. "
         "The same routes are open and unkeyed under `/public` — a published "
         "index is a public statistic, so reading it never requires a credential. "
@@ -330,7 +346,7 @@ def static_asset(asset: str):
     target = (FRONTEND / asset).resolve()
     if not str(target).startswith(str(FRONTEND.resolve())) or not target.is_file():
         raise HTTPException(404, "Not found")
-    # no-store on the frontend assets: a judge opening this on a laptop that
+    # no-store on the frontend assets: a visitor opening this on a laptop that
     # cached an older build would silently see the wrong dashboard.
     return FileResponse(target, media_type=ASSETS[Path(asset).suffix.lower()],
                         headers={"Cache-Control": "no-store"})

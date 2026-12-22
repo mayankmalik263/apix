@@ -1,47 +1,77 @@
 <p align="center">
-  <img src="assets/logo.svg" width="72" height="72" alt="APIx Logo">
+  <img src="assets/logo.svg" width="84" height="84" alt="APIx logo">
 </p>
 
-# APIx — Real-Time Airfare Price Index for India
-
-> **A high-frequency, statistically rigorous price index designed to measure daily airfare movements across India's major domestic routes — built to augment the Consumer Price Index (CPI).**
+<h1 align="center">APIx</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/SIH%202026-Problem%20SIH26056-FF6F00?style=for-the-badge&logo=target" alt="SIH 2026">
-  <img src="https://img.shields.io/badge/MoSPI-DIID-1E88E5?style=for-the-badge&logo=gov.uk" alt="MoSPI">
-  <img src="https://img.shields.io/badge/Team-TouchGrass.exe-00897B?style=for-the-badge" alt="Team TouchGrass.exe">
-  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12">
-  <img src="https://img.shields.io/badge/FastAPI-Production%20Ready-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">
-  <img src="https://img.shields.io/badge/Compliance-100%25%20robots.txt-4CAF50?style=for-the-badge&logo=shield" alt="Compliance">
+  <b>A daily, route-level airfare price index for India.</b><br>
+  30 fares a day instead of one number a month, every value traceable to the bytes it came from.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite">
+  <img src="https://img.shields.io/badge/ECharts-vendored-AA344D?style=flat-square&logo=apacheecharts&logoColor=white" alt="ECharts">
+  <img src="https://img.shields.io/badge/Playwright-collector-2EAD33?style=flat-square&logo=playwright&logoColor=white" alt="Playwright">
+  <img src="https://img.shields.io/badge/Deploys%20on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="MIT License"></a>
+</p>
+
+<p align="center">
+  <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmayankmalik263%2Fapix-airfare-index&env=APIX_SECRET,APIX_ADMIN_EMAIL,APIX_ADMIN_PASSWORD&envDescription=Signing%20secret%20and%20the%20operator%20account%20for%20%2Fconsole&envLink=https%3A%2F%2Fgithub.com%2Fmayankmalik263%2Fapix-airfare-index%2Fblob%2Fmain%2FVERCEL.md">
+    <img src="https://vercel.com/button" alt="Deploy with Vercel">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://apix-fz3l.onrender.com"><b>Live demo</b></a> ·
+  <a href="#-why-it-exists">Why</a> ·
+  <a href="#-the-booking-curve">Findings</a> ·
+  <a href="#%EF%B8%8F-how-it-works">How it works</a> ·
+  <a href="#-quick-start">Quick start</a> ·
+  <a href="#-api">API</a> ·
+  <a href="#-deploy">Deploy</a> ·
+  <a href="#-limitations">Limitations</a>
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/01-index.webp" alt="APIx dashboard: the airfare index at 94.26, a map of six routes, and each route's change">
 </p>
 
 ---
 
-## 🧭 The 30-Second Summary
+## 🧭 Why it exists
 
-### How India Measures Airfares Today
-Currently, the Ministry of Statistics and Programme Implementation (**MoSPI**) tracks domestic airfares using **one single monthly number** in the Consumer Price Index:
-* Item: *"Air fare [normal]: economy class [adult]"*
-* Basket Weight: **0.08** (Base 2012 = 100)
-* Frequency: **Monthly**
+India's Consumer Price Index tracks domestic air travel as **one national number,
+published once a month** (item *"Air fare [normal]: economy class [adult]"*,
+basket weight 0.08).
 
-### The Challenge
-Air travel does not follow a monthly heartbeat. Across India's 1,100+ domestic city pairs, airline algorithms adjust ticket prices constantly. Flight fares can fluctuate by 300% to 500% in a single day based on festivals, weather disruptions, fuel price revisions, and booking lead times. A single monthly average is blind to these daily surges.
+An airline seat doesn't behave like a bag of rice. The same seat can cost ₹6,000
+one day and ₹24,000 the next, depending on the route, the weekday and, above all,
+how far ahead you book. A monthly national average can't see any of that.
 
-### What APIx Does
-**APIx** replaces this blind spot with a **daily economic instrument**:
-* 📅 **30 observations every day** — tracking **6 key routes** across **5 booking advance windows** (T+1 to T+45).
-* ⚖️ **Built like official CPI statistics** — using internationally accepted index formulas (Jevons geometric medians within routes, Laspeyres arithmetic averages across national routes).
-* 🛡️ **100% compliant & auditable** — every single price links to an immutable raw JSON file with a SHA-256 cryptographic fingerprint.
+**APIx measures it daily:**
 
-> [!IMPORTANT]  
-> **The Framing:** APIx is **not** a web scraper that computes an index. It is an **official economic measurement instrument** that observes market prices from the public web.
+- 📅 **30 observations a day:** 6 routes × 5 booking windows, at a fixed 20:00 IST slot.
+- ⚖️ **Standard index maths:** cell medians, Jevons (geometric) within a route, a
+  weighted arithmetic mean across routes. The same structure official CPIs use.
+- 🔍 **Fully auditable:** every published value walks back to the raw response it
+  was parsed from, with its SHA-256.
+- 🛡️ **Polite by design:** a compliance gate reads `robots.txt` before any browser
+  starts. No CAPTCHA solving, no IP rotation, no bypassing.
+
+> [!NOTE]
+> APIx measures, it doesn't predict. There's no machine learning in the index:
+> every figure has to be explainable by hand, and one test recomputes the
+> published index outside the engine to prove it.
 
 ---
 
-## The booking curve is U-shaped, and nobody publishes it
+## 📈 The booking curve
 
-Fares are supposed to get cheaper the earlier you book. Ours did not.
+Fares are supposed to get cheaper the earlier you book. Ours didn't.
 
 Median fare across all six routes, at each booking window, on 2026-09-08:
 
@@ -64,19 +94,18 @@ Median fare across all six routes, at each booking window, on 2026-09-08:
            T+1          T+7          T+14         T+21         T+45
 ```
 
-* **T+1 costs the most.** ₹14,781, a 63.4% premium over the cheapest window.
-* **T+21 is the floor.** ₹9,043. That is the same three-week window MoSPI
-  documents for its own domestic collection.
-* **Booking earlier than that costs more again.** ₹11,595 at T+45, up
-  28.2% from the floor, on 5 of the 6 routes.
+- **T+1 costs the most:** ₹14,781, a 63.4% premium over the cheapest window.
+- **T+21 is the floor:** ₹9,043, the same three-week window the official CPI uses
+  for domestic airfare collection.
+- **Booking earlier costs more again:** ₹11,595 at T+45, up 28.2% from the floor,
+  on 5 of the 6 routes.
 
-The rebound is the part worth noticing. Airlines hold inventory back in
-long-range fare buckets, so the cheapest moment sits in the middle rather than
-as early as possible. A monthly national average flattens this shape
-completely, which is why no official series reports it.
+Airlines hold inventory back in long-range fare buckets, so the cheapest moment
+sits in the middle rather than as early as possible. A monthly average flattens
+that shape completely.
 
 <details>
-<summary>Route by route, 2026-09-08</summary>
+<summary><b>Route by route, 2026-09-08</b></summary>
 
 | Route | T+1 | T+7 | T+14 | T+21 | T+45 | T+45 vs T+21 |
 |:---|---:|---:|---:|---:|---:|:---|
@@ -88,240 +117,218 @@ completely, which is why no official series reports it.
 | **MAA-DEL** | ₹14,932 | ₹12,976 | **₹12,520** | ₹12,520 | ₹16,177 | rebounds +29.2% |
 | **All six, median** | ₹14,781 | ₹10,108 | ₹10,583 | **₹9,043** | ₹11,595 | rebounds +28.2% |
 
-Cheapest window per route in bold. Every figure is a `gold_cell_median` value
-computed from live network-intercepted fare quotes, and each one can be walked
-back to its stored payload from the dashboard.
+Cheapest window per route in bold. Every figure is a `gold_cell_median` value,
+and each one can be walked back to its stored payload from the dashboard.
 
 </details>
 
-**Observed, not asserted.** Six routes, and real collection began on
-3 September 2026. We are reporting what our own data shows, not a law about
-airfares.
+*Observed, not asserted: six routes and a few days of live collection. This is
+what our data shows, not a law about airfares.*
 
 ---
 
-## ⚙️ How APIx Works (The 4-Stage Pipeline)
+## 🖥️ The dashboard
 
-APIx processes web observations into national economic statistics using an auditable, multi-stage architecture:
+<table>
+  <tr>
+    <td width="33%" valign="top"><img src="assets/screenshots/02-when-to-book.webp" alt="APIx booking curve for Delhi to Mumbai: cheapest 7 days before departure at ₹7,730"><br><b>When to book.</b> The cheapest day for each route.</td>
+    <td width="33%" valign="top"><img src="assets/screenshots/03-price-trail.webp" alt="APIx fare grid of 30 prices, with one price traced back to its stored page and SHA-256"><br><b>Price trail.</b> One price, back to its stored page and SHA-256.</td>
+    <td width="33%" valign="top"><img src="assets/screenshots/04-data-quality.webp" alt="APIx data quality page: the seven statuses with row counts, and flagged fares"><br><b>Data quality.</b> Seven statuses, and why a cell is empty.</td>
+  </tr>
+</table>
+
+Fares shown are from 8 September 2026.
+
+---
+
+## ⚙️ How it works
+
+A medallion pipeline: raw responses are kept forever, everything downstream can
+be rebuilt from them.
 
 ```mermaid
-flowchart TD
-    %% Stage 1: Compliance & Collection
-    subgraph S1["1. Compliance & Ethical Collection"]
-        direction TB
-        A["Airline & OTA Portals<br/><i>(11 Registered Portals)</i>"] --> B{"Compliance Gate<br/><i>robots.txt verified today?</i>"}
-        B -- "❌ Disallowed / Timeout" --> B1["Logged as Disallowed / Timeout<br/><i>Reported as an observable market gap</i>"]
-        B -- "✅ Permitted" --> C["Playwright Engine<br/><i>Network API Interception</i>"]
-    end
-
-    %% Stage 2: Bronze Layer
-    subgraph S2["2. Bronze Vault (Raw Storage)"]
-        direction TB
-        C --> D[("Raw JSONL Files<br/><code>data/bronze/YYYY-MM-DD/</code>")]
-        D --> D1["Cryptographic Ledger<br/><i>SHA-256 Hashed · Append-Only</i>"]
-    end
-
-    %% Stage 3: Silver Layer
-    subgraph S3["3. Silver Layer (Data Normalisation)"]
-        direction TB
-        D --> E["Parser & Normaliser<br/><i>Splits Base Fare, Taxes, & Fees</i>"]
-        E --> F["Operational Classifier<br/><i>7-Status Vocabulary (Zero NULLs)</i>"]
-        F --> G["MAD Outlier Detection<br/><i>|z| > 3.5 flagged, never deleted</i>"]
-    end
-
-    %% Stage 4: Gold Layer
-    subgraph S4["4. Gold Layer (The Index Engine)"]
-        direction TB
-        G --> H["Cell Medians: P(r, w, t)<br/><i>30 Cells (6 Routes × 5 Windows)</i>"]
-        H --> I["Route Index: I(r, t)<br/><i>Jevons Formula (Geometric Mean)</i>"]
-        I --> J["National Index: APIx(t)<br/><i>Laspeyres-Type Weighted Sum</i>"]
-        J --> K["Quality Grading<br/><i>Coverage Ratio & Grade A / B / C</i>"]
-    end
-
-    %% Stage 5: Delivery & Lineage
-    subgraph S5["5. Public Delivery & Lineage"]
-        direction TB
-        K --> L["Interactive Dashboard<br/><i>Public Webapp & ECharts</i>"]
-        K --> M["FastAPI Institutional Tier<br/><code>/v1/apix</code> · <code>/v1/routes</code>"]
-        M -.->|"Cryptographic Lineage Walk-back"| D1
-    end
-
-    %% Coverage link
-    B1 -.->|"Recorded in coverage ledger"| K
+flowchart LR
+    A["11 registered<br/>fare sources"] --> B{"Compliance gate<br/>robots.txt read today?"}
+    B -- "refused / unverified" --> X["Recorded as a<br/>coverage gap"]
+    B -- "permitted" --> C["Playwright collector<br/>network interception"]
+    C --> D[("Bronze<br/>raw JSONL · SHA-256<br/>append-only")]
+    D --> E["Silver<br/>parse · 7 statuses<br/>MAD outlier flags"]
+    E --> F["Gold<br/>cell medians → route index<br/>→ national APIx"]
+    F --> G["Dashboard · /public · /v1"]
+    G -. "lineage walk-back" .-> D
+    X -. "coverage & confidence" .-> F
 ```
 
-1. **🛡️ The Compliance Gate:** Before a browser instance even spins up, APIx downloads and hashes the portal's `robots.txt`. If permissions are not explicitly clear today, collection stops immediately.
-2. **📦 Bronze (The Raw Vault):** Network interception captures the airline's raw fare response verbatim. These payloads are immutable — once written, they are never modified.
-3. **🧹 Silver (Cleaned Quotes):** Extracts base fare, taxes, and fees. Every quote is tagged with one of seven strict operational statuses. Outliers are flagged (using Median Absolute Deviation), never deleted.
-4. **📈 Gold (The Published Index):** Computes cell medians, calculates price relatives against base date, aggregates routes geometrically, and produces the final national APIx number.
-5. **🌐 Delivery:** Serves the high-speed dashboard, OpenAPI endpoints, and cryptographic provenance trails to MoSPI, RBI, and researchers.
-
----
-
-## 🏛️ Our 5 Non-Negotiable Principles
-
-| Principle | Why It Matters |
+| Layer | What happens |
 |---|---|
-| **1. Median, Not Mean** | Airfares are heavily skewed by expensive business-class seats and surge pricing. In a sample of 221 quotes for DEL-BOM, the mean was ~₹8,900 — a price almost nobody paid. The median was **₹7,675**, reflecting actual consumer reality. |
-| **2. No Empty NULLs** | A sold-out flight is a **market event** (`SOLD_OUT`). A broken Wi-Fi connection is a **system error** (`FETCH_FAIL`). APIx uses a strict 7-status vocabulary so coverage reports remain completely transparent. |
-| **3. Strict Legal Compliance** | We collect **only** where permissions and `robots.txt` permit. We do not solve CAPTCHAs, bypass bot shields, or rotate proxies. If a portal restricts access, we record it honestly as an unobserved market gap. |
-| **4. Zero Black-Box AI** | There is **no machine learning** in the index calculation. A national statistics bureau must defend every single figure before parliament and policy makers; an opaque neural network cannot be audited. |
-| **5. 100% Cryptographic Provenance** | Every single index figure published on the dashboard can be walked backwards to the exact byte, timestamp, and SHA-256 hash of the airline response it came from. |
+| **Compliance gate** | Fetches and hashes each source's `robots.txt`, stores it verbatim, and refuses any source not cleared *today*. |
+| **Bronze** | The fare response exactly as received, one JSONL file per day, never modified. A fare can't be collected retrospectively, so this is the asset. |
+| **Silver** | Base fare, taxes and fees split out. Every row carries one of seven statuses (`OK`, `SOLD_OUT`, `NO_SERVICE`, `SOURCE_DISALLOWED`, `FETCH_FAIL`, `BLOCKED`, `PARSE_FAIL`), with no NULLs. Outliers are flagged with MAD (\|z\| > 3.5), never deleted. |
+| **Gold** | Cell medians, price relatives against the base, route and national indices, plus coverage and an A/B/C confidence grade. |
+
+### The maths
+
+1. **Cell median:** $P(r,w,t) = \text{median}\{\text{fares with status OK}\}$
+2. **Price relative:** $R(r,w,t) = P(r,w,t) \,/\, P(r,w,0)$
+3. **Route index (Jevons):** $I(r,t) = 100 \cdot \left(\prod_w R(r,w,t)\right)^{1/W}$
+4. **National index:** $\text{APIx}(t) = \sum_r \omega_r \, I(r,t)$, with $\sum_r \omega_r = 1$
+
+Medians, not means: in one DEL-BOM search the mean was around ₹8,900, a price
+almost nobody paid; the median was ₹7,675. Full derivation in
+[METHODOLOGY.md](METHODOLOGY.md).
+
+### The basket
+
+| Routes | Booking windows |
+|---|---|
+| DEL ⇄ BOM · DEL ⇄ BLR · BOM ⇄ BLR<br>DEL ⇄ CCU · BLR ⇄ HYD · MAA ⇄ DEL | T+1 · T+7 · T+14 · T+21 · T+45 |
+
+Held constant: 1 adult, economy, lowest available fare. Routes and weights live in
+[`config/basket.yml`](config/basket.yml): configuration, not code.
 
 ---
 
-## ✈️ What We Measure Every Day (The Basket)
+## 🚀 Quick start
 
-APIx tracks **30 distinct market cells** daily (6 Routes × 5 Booking Windows):
+Needs Python 3.12+.
 
-### 6 Domestic High-Traffic Hub Routes
-* 🛫 **DEL ⇄ BOM** (Delhi – Mumbai)
-* 🛫 **DEL ⇄ BLR** (Delhi – Bengaluru)
-* 🛫 **BOM ⇄ BLR** (Mumbai – Bengaluru)
-* 🛫 **DEL ⇄ CCU** (Delhi – Kolkata)
-* 🛫 **BLR ⇄ HYD** (Bengaluru – Hyderabad)
-* 🛫 **MAA ⇄ DEL** (Chennai – Delhi)
-
-### 5 Booking Advance Windows
-* **T+1** (1 day out) — Urgent & emergency travel
-* **T+7** (1 week out) — Near-term domestic travel
-* **T+14** (2 weeks out) — Planned leisure & corporate trips
-* **T+21** (3 weeks out) — Standard reference window (matches MoSPI domestic standard)
-* **T+45** (45 days out) — Long-term advance holiday bookings
-
-*Standard Specification Held Constant: 1 Adult passenger, economy class, non-stop flight, lowest available fare product.*
-
----
-
-## 🚀 Quick Start (Running APIx Locally)
-
-Bring up the complete system — database, archive, index, and web dashboard — in **under 2 minutes**.
-
-### 1. Install Dependencies
 ```bash
-# Clone the repository
 git clone https://github.com/mayankmalik263/apix.git
 cd apix
-
-# Install Python requirements (Python 3.12 recommended)
-pip install -r requirements.txt
-python -m playwright install chromium
-```
-
-### 2. Cold-Start Bootstrap
-Builds the SQLite database, verifies schemas, unpacks seed data, and calculates all historical indices in one command:
-```bash
-python -m scripts.bootstrap
-```
-
-### 3. Launch Dashboard & API
-```bash
+pip install -r requirements-web.txt   # serving only; use requirements.txt to collect
+python -m scripts.bootstrap           # seed → Bronze → Silver → Gold, ~10 s
 python -m webapp.run
 ```
-Now open your browser:
-* 📊 **Interactive Dashboard:** <http://localhost:8000/>
-* 🎛️ **Operator Console:** <http://localhost:8000/console>
-* 📖 **Interactive API Docs:** <http://localhost:8000/docs>
 
-> [!TIP]
-> **One-Command Live Demo:**  
-> You can also run the complete automated pipeline (compliance check ➔ live collection ➔ silver parse ➔ gold index ➔ web server) with:  
-> `python -m apix.cli demo`
+| URL | What's there |
+|---|---|
+| <http://localhost:8000/> | Dashboard: index, lead-time curve, basket heatmap, data quality |
+| <http://localhost:8000/docs> | Interactive OpenAPI docs |
+| <http://localhost:8000/console> | Operator console (API keys, runs, access log) |
+
+Create an operator account for the console:
+
+```bash
+python -m apix.cli useradd --email you@example.com --name "You" --generate-password
+```
+
+**Collecting live fares** needs the full requirements and a browser:
+
+```bash
+pip install -r requirements.txt && python -m playwright install chromium
+python -m apix.cli compliance --check
+python -m apix.cli collect --today --live
+```
+
+Run the tests with `python -m pytest tests/`.
 
 ---
 
-## 🔌 Easy-to-Use APIs for Economists & Developers
+## 🔌 API
 
-APIx provides clean REST endpoints designed for integration with central banks, statistical agencies, and economic models.
+Every data endpoint is mounted twice: **open** under `/public` (rate-limited, no
+key) and **keyed** under `/v1` (attributable, scoped, revocable).
 
-### Example: Fetch Today's National Airfare Index
 ```bash
-curl http://localhost:8000/v1/apix/latest
+curl https://<your-deployment>/public/apix/latest
 ```
 
-#### Response (JSON)
 ```json
 {
-  "date": "2026-09-08",
-  "apix": 94.263,
-  "change_pct": -7.80,
-  "base_date": "2026-09-03",
-  "coverage": "30/30",
-  "confidence_grade": "B",
-  "weights_provisional": true,
+  "available": true,
   "source_class": "LIVE",
-  "status": "PUBLISHED"
+  "observation_date": "2026-09-08",
+  "apix": 94.2633,
+  "change_pct": -7.8016,
+  "coverage": 1.0,
+  "n_expected": 30,
+  "n_observed": 30,
+  "confidence": "B"
 }
 ```
 
-### Key API Endpoints
+```bash
+curl -H "Authorization: Bearer apix_live_..." https://<your-deployment>/v1/apix/latest
+```
 
-| Endpoint | Method | Description |
+| Endpoint | Returns |
+|---|---|
+| `/apix/latest` | The latest published index with coverage and confidence |
+| `/apix/series?freq=daily\|weekly\|monthly` | The series at any frequency |
+| `/routes/{code}/series` | One route's index over time (e.g. `DEL-BOM`) |
+| `/windows/{days}/series` | One booking window across all routes |
+| `/lead-time` | Median fare against booking window |
+| `/composition` | Base fare vs taxes and fees |
+| `/lineage/{date}/{route}/{window}` | Gold → Silver rows → Bronze payload and its SHA-256 |
+| `/compliance/report` | Today's verdict per source, with the robots.txt hash |
+| `/mospi` | The official monthly airfare index, for comparison |
+
+| Tier | Path | Access |
 |---|---|---|
-| `/v1/apix/latest` | `GET` | Today's national index, inflation rate, and confidence grade |
-| `/v1/apix/series` | `GET` | Historical daily time-series with simulated/live tags |
-| `/v1/routes/{code}/series` | `GET` | Route-level price trajectory (e.g. `DEL-BOM`) |
-| `/v1/windows/curve` | `GET` | Median fare curve across the 5 lead-time windows |
-| `/v1/lineage/{date}/{route}/{window}` | `GET` | Full audit trail: Gold index ➔ Silver fare ➔ Bronze raw hash |
-| `/v1/compliance/report` | `GET` | Real-time permissions & `robots.txt` compliance ledger |
+| Public | `/`, `/public/*` | Open, rate-limited |
+| Keyed | `/v1/*` | API key with scopes `read:index`, `read:lineage`, `read:compliance` |
+| Operator | `/console` | Signed session. scrypt passwords, lockout after 5 failures |
+
+API keys are 256 random bits, shown once and stored only as a SHA-256 hash.
 
 ---
 
-## 🔒 Three Tiers of Access
+## ☁️ Deploy
 
-| Tier | Path | Access | Purpose |
-|---|---|---|---|
-| **1. Public Citizen Tier** | `/` & `/public/*` | **Open** (Rate-limited) | Public dashboard with charts, methodology notes, and index values. No login required. |
-| **2. Institutional Tier** | `/v1/*` | **API Key** | High-throughput data feeds for MoSPI, RBI, and researchers. Enforces scopes (`read:index`, `read:lineage`). |
-| **3. Operator Console** | `/console` | **Authenticated Session** | Administrative dashboard for key issuance, crawler status, and scheduler audits. |
+**Vercel**: click the button at the top, or import the repo. It's detected as
+FastAPI, the build rebuilds the database from `data/seed` in about ten seconds, and
+the whole app runs as one function. Set `APIX_SECRET`, `APIX_ADMIN_EMAIL` and
+`APIX_ADMIN_PASSWORD`. Details and caveats: [VERCEL.md](VERCEL.md).
 
----
+**Render / Docker**: [`render.yaml`](render.yaml) and the [`Dockerfile`](Dockerfile)
+are included. See [DEPLOY.md](DEPLOY.md).
 
-## 📐 Mathematical Formulation (In Plain English)
-
-The math behind APIx mirrors international best practices for Consumer Price Indices:
-
-1. **Cell Median:** For any given route and booking window on date $t$, we take the median of valid fares:
-   $$P(r, w, t) = \text{median}\{\text{fares with status } OK\}$$
-2. **Price Relative:** We compare today's median against our base period (3 September 2026 = 100):
-   $$R(r, w, t) = \frac{P(r, w, t)}{P(r, w, \text{base})}$$
-3. **Route Index (Jevons Formula):** Booking windows are ratios, so they combine **geometrically**. A doubling and a halving cancel out cleanly to 100:
-   $$I(r, t) = 100 \times \left( \prod_{w=1}^{W} R(r, w, t) \right)^{1/W}$$
-4. **National Index (Laspeyres-Type Formula):** Routes represent expenditure budget shares, so they combine **arithmetically**:
-   $$\text{APIx}(t) = \sum_{r} \omega_r \cdot I(r, t), \quad \sum \omega_r = 1$$
+**Daily collection** runs from GitHub Actions
+([`.github/workflows/collect.yml`](.github/workflows/collect.yml)): compliance check,
+30 cells, commit the raw file, redeploy. Its schedule is off by default; run it from
+the Actions tab or uncomment the cron.
 
 ---
 
-## 📁 Repository Structure
+## 📁 Project layout
 
 ```
-apix/
-├── apix/                   # Core index & collection engine
-│   ├── collect/            # Compliance gate, network adapters, Bronze storage
-│   ├── load/               # Bronze-to-Silver parser & outlier tagging
-│   ├── index/              # Mathematical calculation engine (Gold layer)
-│   ├── api/                # FastAPI application & v1 endpoints
-│   ├── web/                # User authentication, scheduler, and API keys
-│   └── cli.py              # Single command-line interface
-├── config/
-│   └── basket.yml          # Route definitions, advance windows, and weights
-├── compliance/             # Registered portals, dated verdicts, and hashed robots.txt
-├── data/                   # Seed raw JSONL files and manual collection templates
-├── db/                     # SQLite development schema & PostgreSQL production schema
-├── scripts/                # Cold bootstrap, dry run validator, and MoSPI extractors
-├── webapp/                 # Interactive frontend dashboard (ECharts vendored, zero npm)
-└── tests/                  # 57 automated tests covering math, parser, and compliance
+apix/                 measurement pipeline
+├─ collect/           compliance gate, collectors, Bronze archive
+├─ load/              Bronze → Silver parser, outlier flags
+├─ index/             Gold: the index engine
+└─ cli.py             one CLI for everything
+webapp/
+├─ backend/           FastAPI app, auth, API keys, scheduler
+└─ frontend/          dashboard + console (no build step, ECharts vendored)
+config/basket.yml     routes, windows, weights
+compliance/           source registry, daily verdicts, stored robots.txt files
+data/seed/            the live collection days, gzipped
+db/                   SQLite schema (and a PostgreSQL target schema)
+scripts/              bootstrap, Vercel build, dry run
+tests/                index maths, lineage, web tiers, parser resilience
 ```
 
 ---
 
-## 🤝 Transparency & Stated Limitations
+## ⚠️ Limitations
 
-We believe that integrity is the foundation of public statistics. We state our constraints openly:
+Stated up front:
 
-1. **Real Collection Window:** Real automated daily collection was conducted on **3, 4, and 8 September 2026**. Prior history (91 days) is clearly watermarked as `SIMULATED` to demonstrate chart behaviour without contaminating live statistics.
-2. **Provisional Route Weights:** All six routes currently carry equal weight ($1/6$), flagged as `weights_provisional = true`, pending final city-pair passenger volume data from DGCA.
-3. **Compliance Coverage:** Out of 11 registered domestic sources, **6 are actively permitted**. 5 sources encountered read timeouts during verification and are logged as unverified gaps rather than bypassed.
+1. **Gaps in the live history.** Fares exist for 41 days between 3 September and
+   16 December 2026. A further 90 days are generated by a deterministic replay
+   model, labelled `SIMULATED` everywhere and drawn dashed, never mixed into live
+   figures.
+2. **Provisional weights.** All six routes are weighted equally until city-pair
+   passenger volumes are loaded, and every affected row says so
+   (`weights_provisional = true`).
+3. **Partial source coverage.** Of 11 registered sources, 5–6 clear the compliance
+   gate on a given day. The rest are reported as unobserved, not worked around.
+4. **One source, and it can refuse.** The source refused the collector from
+   10 September to 13 October, and again since 17 December 2026. Refused days are
+   published as empty with coverage 0, not filled in.
+
+More in [METHODOLOGY.md](METHODOLOGY.md) and [GUIDE.md](GUIDE.md).
 
 ---
 
@@ -336,10 +343,18 @@ We believe that integrity is the foundation of public statistics. We state our c
 * **Ayush** — Mathematical Formulation, Index Methodology & Computational Framework  
 * **Vidushi** — Presentation Deck, Research & Data Validation  
 * **Riya** — Presentation Deck, Research & Data Validation  
-* **Kritika** — Presentation Deck, Research & Data Validation  
+* **Kritika** — Presentation Deck, Research & Data Validation
+
+---
+
+## 📄 License
+
+[MIT](LICENSE). The vendored ECharts (Apache-2.0) and fonts (SIL OFL) keep
+their own licenses.
 
 ---
 
 <p align="center">
-  <b>APIx — Built with statistical integrity for the future of Indian economic data.</b>
+  <img src="assets/logo.svg" width="28" height="28" alt=""><br>
+  <sub>Built with medians, not means.</sub>
 </p>

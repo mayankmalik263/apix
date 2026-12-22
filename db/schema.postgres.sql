@@ -4,9 +4,9 @@
 --
 -- WHY THIS FILE EXISTS
 --
--- We demo on SQLite. SQLite installs nowhere, has no service to start, no
--- port, no password, and cannot fail on stage. Twenty-four hours before a
--- presentation that has to run ten times, that is the whole argument.
+-- We run on SQLite. SQLite installs nowhere, has no service to start, no
+-- port and no password. For a single-process deployment that is the whole
+-- argument.
 --
 -- It is not the argument for production. Postgres is, and this file is the
 -- schema half of what that costs.

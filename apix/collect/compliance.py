@@ -13,13 +13,13 @@ bodies to compliance/evidence/. Deliberately files, not a database: the
 compliance trail must survive the database being dropped and rebuilt, and it
 lets the collection layer run before the database layer exists.
 
-The database layer (Bharat) loads compliance/verdicts/*.json into the
+The database layer loads compliance/verdicts/*.json into the
 source_registry table. Read-only, one direction, no shared code.
 
 DESIGN POSITION
 ---------------
-SIH26056 asks for CAPTCHA handling and IP rotation AND for robots.txt + ToS
-compliance. Those cannot both hold. APIx answers with a permission-tiered
+Scraping guides routinely recommend CAPTCHA handling and IP rotation, and
+also robots.txt + ToS compliance. Those cannot both hold. APIx answers with a permission-tiered
 acquisition architecture, and reports the sources that refuse collection as a
 finding about market observability rather than an obstacle to be defeated.
 """
@@ -246,7 +246,7 @@ def permitted_sources(on: date | None = None) -> list[str]:
 # Reporting
 # ---------------------------------------------------------------------------
 def report(on: date | None = None) -> list[dict]:
-    """The compliance table, ready to print or put on a slide."""
+    """The compliance table, ready to print or publish."""
     on = on or date.today()
     stored = load_verdicts(on)
     rows = []

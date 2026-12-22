@@ -1,8 +1,8 @@
 """
 The parser must survive a site redesign.
 
-"Page-structure changes silently breaking the parser" is named as a risk in the
-problem statement, and the honest answer is not "it won't happen" -- it is that
+"Page-structure changes silently breaking the parser" is the classic risk of
+any scraper, and the honest answer is not "it won't happen" -- it is that
 when it happens the system degrades in a way an operator can see.
 
 These tests rename every class on the page and check we still recover fares,
