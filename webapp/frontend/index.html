@@ -3,294 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>APIx — Real-time Airfare Price Index for India</title>
+<title>APIx: Airfare Price Index for India</title>
 <meta name="description" content="A daily, route-level airfare price index for India, built to augment the Consumer Price Index.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="alternate icon" href="favicon.ico">
 <link rel="stylesheet" href="vendor/fonts.css">
 <link rel="stylesheet" href="app.css">
-<script src="vendor/echarts.min.js"></script>
+<script src="vendor/echarts.min.js" defer></script>
+<script src="app.js" defer></script>
 </head>
 <body>
 
 <header class="mast"><div class="mast-in">
-  <a class="logo" href="#index">
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M2 17.5 22 6.2M2 17.5l4.4.9 3.1-2M22 6.2l-3.6-1.8-4.2 2.4M9 20.6l1.9-3.4"
-            stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="12" cy="12" r="10.2" stroke="currentColor" stroke-width="1.1" opacity=".28"/>
-    </svg>
-    <b>APIx</b><span>SIH26056 · MoSPI</span>
-  </a>
-
+  <a class="logo" href="#index"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 15.6v-2L13.6 8.700V3.500a1.600 1.600 0 0 0-3.200 0v5.200l-7.900 4.900v2l7.900-2.400v5.200l-2.200 1.600v1.500l3.800-1.100 3.800 1.100V20l-2.200-1.600v-5.200z"/></svg><b>APIx</b><span>Airfare Price Index for India</span></a>
   <nav class="tabs" id="tabs" aria-label="Sections">
     <button data-v="index" aria-current="page">Index</button>
-    <button data-v="leadtime">When you book</button>
-    <button data-v="basket">The basket</button>
-    <button data-v="quality">What we missed</button>
+    <button data-v="leadtime">When to book</button>
+    <button data-v="basket">Fares</button>
+    <button data-v="quality">Data quality</button>
     <button data-v="api">API</button>
-    <button data-v="about">Why</button>
+    <button data-v="about">Method</button>
   </nav>
-
-  <div class="status">
-    <span><span class="beacon" id="beacon"></span></span>
-    <span class="opt">IST <b id="clock">--:--:--</b></span>
-    <span>next run <b id="countdown">—</b></span>
-  </div>
+  <div class="status"><span>Fares from <b id="asof">…</b></span></div>
 </div></header>
 
 <main class="shell">
+<div id="alert" class="note warn" role="status" hidden></div>
 
-<div id="alert" class="note warn" hidden></div>
-
-<!-- ============================= INDEX ============================= -->
 <section id="v-index" class="view">
-
-  <div class="hero">
-    <div class="hero-spark" id="spark"></div>
-    <div class="hero-in">
-      <div class="hero-tag" id="hero-tag">Airfare Price Index · daily</div>
-      <p class="hero-val"><span id="hero-val">—</span><span class="hero-delta" id="hero-delta"></span></p>
-      <p class="hero-sub" id="hero-sub">—</p>
-
-      <div class="gauges">
-        <div class="gauge lead"><span class="k">Coverage</span><span class="v" id="g-cov">—</span><span class="n" id="g-cells">—</span></div>
-        <div class="gauge lead"><span class="k">Sources cleared</span><span class="v" id="g-src">—</span><span class="n" id="g-srcw">robots.txt</span></div>
-        <div class="gauge"><span class="k">Confidence</span><span class="v" id="g-grade">—</span><span class="n" id="g-why">—</span></div>
-        <div class="gauge"><span class="k">Fares priced</span><span class="v" id="g-fares">—</span><span class="n" id="g-car">—</span></div>
-        <div class="gauge"><span class="k">Median fare</span><span class="v" id="g-med">—</span><span class="n" id="g-range">—</span></div>
-      </div>
+  <div class="over">
+    <div class="sign">
+      <h1>India’s airfare index</h1>
+      <p class="val" id="hero-val">…</p>
+      <p class="chg" id="hero-chg"></p>
+      <p class="say" id="hero-say"></p>
+      <dl class="facts">
+        <div><dt>Fares priced</dt><dd id="g-fares">…<small></small></dd></div>
+        <div><dt>Median fare</dt><dd id="g-med">…<small></small></dd></div>
+        <div><dt>Coverage</dt><dd id="g-cov">…<small></small></dd></div>
+        <div><dt>Confidence</dt><dd id="g-grade">…<small></small></dd></div>
+      </dl>
+    </div>
+    <div class="panel net" id="net">
+      <div><h2>Six routes, and they do not move together</h2>
+        <p id="net-note"></p></div>
+      <svg id="map" viewBox="0 0 520 500" role="img" aria-label="The six routes between Delhi, Mumbai, Bengaluru, Kolkata, Hyderabad and Chennai. The list beside it holds the same figures."></svg>
+      <ul class="rlist" id="rlist"></ul>
     </div>
   </div>
-
-  <div class="sec">
-    <div class="sec-head">
-      <span class="sec-num">01</span>
-      <div style="flex:1">
-        <h2>India publishes one airfare number a month. We publish thirty a day.</h2>
-        <p>Every fare in the country reaches the Consumer Price Index as a single national figure
-           at weight 0.08. Last year it fell 4.4% between June and July, and there was no way to
-           ask which route moved, which week it happened, or whether it hit people who book early
-           or people who book late. Both lines start at 100 on their own first day, so what you
-           are comparing is movement and frequency, not rupee level.</p>
-      </div>
+  <div class="card" style="margin-top:var(--gap)">
+    <div class="card-h">
+      <div><h3>India publishes one airfare number a month. APIx prices thirty fares a day.</h3>
+        <p>Each line starts at 100 on its own first day, so compare the movement, not the level. The dashed line
+          comes from a documented model, not from measured fares.</p></div>
       <div class="seg" id="freq" role="group" aria-label="Frequency">
         <button data-f="daily" aria-pressed="true">Daily</button>
         <button data-f="weekly" aria-pressed="false">Weekly</button>
         <button data-f="monthly" aria-pressed="false">Monthly</button>
       </div>
     </div>
-    <div class="card"><div class="card-b flush"><div id="p-main" class="plot tall"></div></div></div>
-  </div>
-
-  <div class="sec">
-    <div class="sec-head">
-      <span class="sec-num">02</span>
-      <div><h2>Six routes, and they do not move together</h2>
-        <p>Each route carries its own index. They combine into APIx by expenditure weight. Every
-           value is published next to the coverage it was built from, because thirty observations
-           out of thirty and eleven out of thirty are not the same claim.</p></div>
-    </div>
-    <div class="duo">
-      <div class="card">
-        <div class="card-h"><div><h3>Route indices</h3><p>Grey means unchanged from base.</p></div></div>
-        <div class="card-b flush"><div id="p-routes" class="plot"></div></div>
-      </div>
-      <div class="card">
-        <div class="card-h"><div><h3>Coverage over time</h3><p>Green at or above 90%, amber at 70%, red below.</p></div></div>
-        <div class="card-b flush"><div id="p-cov" class="plot"></div></div>
-      </div>
-    </div>
+    <div class="card-b flush"><div id="p-main" class="plot"></div></div>
   </div>
 </section>
 
-<!-- =========================== LEAD TIME =========================== -->
 <section id="v-leadtime" class="view" hidden>
-  <div class="sec" style="margin-top:26px">
-    <div class="sec-head">
-      <span class="sec-num">03</span>
-      <div><h2>Booking earlier does not always cost less</h2>
-        <p>The same seat, priced at five different distances from departure, every day. No official
-           index anywhere publishes this. A monthly national average cannot carry it.</p></div>
-    </div>
-
-    <div class="insight" id="insight" style="margin-bottom:16px">
-      <span class="k">What the data says</span>
-      <p class="big" id="insight-big">—</p>
-      <p id="insight-p1">—</p>
-      <p id="insight-p2"></p>
-    </div>
-
-    <div class="trio">
-      <div class="card">
-        <div class="card-h"><div><h3>The curve</h3>
-          <p>Median across all six routes at each booking window.</p></div></div>
-        <div class="card-b flush"><div id="p-lead" class="plot tall"></div></div>
-      </div>
-      <div class="card">
-        <div class="card-h"><div><h3>Change between windows</h3>
-          <p>Percentage move from one window to the next, and per day of extra lead time.</p></div></div>
-        <div class="card-b"><div class="scroll"><table id="t-lead">
-          <thead><tr><th>Window</th><th class="num" style="text-align:right">Median</th>
-            <th class="num" style="text-align:right">Change</th>
-            <th class="num" style="text-align:right">Per day</th></tr></thead>
-          <tbody></tbody></table></div></div>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top:16px">
-      <div class="card-h"><div><h3>Per route</h3>
-        <p>The cheapest moment to book is different on every route. That difference is exactly what
-           a single national figure averages away.</p></div></div>
-      <div class="card-b flush"><div id="p-leadroutes" class="plot tall"></div></div>
-    </div>
+  <div class="title">
+    <div><h2 id="lt-title">When to book</h2>
+      <p>The same one-way economy seat, priced at five distances from departure on the same day.</p></div>
+    <div class="seg" id="routes" role="group" aria-label="Route"></div>
   </div>
+  <div class="grid g-main">
+    <div class="card"><div class="card-h"><div><h3>Median fare as departure gets closer</h3></div></div>
+      <div class="card-b"><div id="curve"></div></div></div>
+    <div class="card"><div class="card-b" style="padding-top:24px">
+      <p class="say-big" id="lt-say"></p><ul class="bars" id="lt-bars"></ul></div></div>
+  </div>
+  <div class="card"><div class="card-h"><div><h3>The best day is different on every route</h3>
+      <p>One national average hides this difference.</p></div></div>
+    <div class="card-b"><div class="scroll"><table>
+      <thead><tr><th>Route</th><th>Cheapest at</th><th class="num">Cheapest median</th><th class="num">Dearest median</th><th class="num">Dearest costs more by</th></tr></thead>
+      <tbody id="t-lead"></tbody></table></div></div></div>
 </section>
 
-<!-- ============================ BASKET ============================= -->
 <section id="v-basket" class="view" hidden>
-  <div class="sec" style="margin-top:26px">
-    <div class="sec-head">
-      <span class="sec-num">04</span>
-      <div><h2>Thirty prices a day, and where every one came from</h2>
-        <p>Six routes at five booking windows. Click any cell to walk it back through the fares
-           behind it to the stored page it was parsed from, with the hash we recorded at the time.</p></div>
+  <div class="title"><div><h2>Thirty prices, and where each one came from</h2>
+    <p>Median fare by route and days before departure. Choose a price to follow it back to the stored page.</p></div></div>
+  <div class="grid g-main">
+    <div>
+      <div class="card"><div class="card-b" style="padding-top:20px">
+        <div class="scroll"><table class="fares" id="fares"></table></div>
+        <div class="scale"><span id="sc-lo"></span><i></i><span id="sc-hi"></span></div></div></div>
+      <div class="card" style="margin-top:var(--gap)"><div class="card-h"><div><h3>What the fare is made of</h3><p id="comp-note"></p></div></div>
+        <div class="card-b"><p class="key"><span><i></i>Base fare</span><span><i class="y"></i>Taxes and fees</span></p><ul class="mix" id="comp"></ul></div></div>
     </div>
-
-    <div class="card">
-      <div class="card-h"><div><h3>Median fare by route and window</h3>
-        <p>Darker is dearer. Click a cell for its provenance.</p></div></div>
-      <div class="card-b flush"><div id="p-heat" class="plot tall"></div></div>
-    </div>
-
-    <div class="duo" style="margin-top:16px">
-      <div class="card">
-        <div class="card-h"><div><h3>Every cell</h3>
-          <p>Select a row to open its lineage.</p></div></div>
-        <div class="card-b"><div class="scroll" style="max-height:420px;overflow-y:auto">
-          <table id="t-cells">
-            <thead><tr><th>Route</th><th>Window</th><th style="text-align:right">Median</th>
-              <th style="text-align:right">Used</th><th style="text-align:right">Flagged</th>
-              <th>Status</th></tr></thead>
-            <tbody></tbody></table></div></div>
-      </div>
-      <div class="card">
-        <div class="card-h"><div><h3>Fare composition</h3>
-          <p id="comp-note">Base fare separated from taxes and fees, as the brief requires.</p></div></div>
-        <div class="card-b flush"><div id="p-comp" class="plot"></div></div>
-      </div>
-    </div>
+    <aside class="panel trail" id="trail" aria-live="polite"></aside>
   </div>
 </section>
 
-<!-- ============================ QUALITY ============================ -->
 <section id="v-quality" class="view" hidden>
-  <div class="sec" style="margin-top:26px">
-    <div class="sec-head">
-      <span class="sec-num">05</span>
-      <div><h2>A sold-out flight and a crashed collector look identical. We never record them the same way.</h2>
-        <p>Both leave an empty cell. One is a fact about the market, the other is a fact about us.
-           Write both down as blank and the index can no longer say how well it measured anything.
-           Every observation carries a reason, from a list of seven the database will not let us
-           add an eighth to.</p></div>
-    </div>
-
-    <div class="duo">
-      <div class="card">
-        <div class="card-h"><div><h3>Fare distribution</h3><p id="dist-note">—</p></div></div>
-        <div class="card-b flush"><div id="p-hist" class="plot"></div></div>
-      </div>
-      <div class="card">
-        <div class="card-h"><div><h3>Observation status</h3>
-          <p>Seven statuses, three classes: what the market said, what we chose, what we broke.</p></div></div>
-        <div class="card-b flush"><div id="p-status" class="plot"></div></div>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top:16px">
-      <div class="card-h"><div><h3>The seven statuses</h3>
-        <p>What each one means, and whether it counts as an observation.</p></div></div>
-      <div class="card-b"><div class="scroll"><table>
-        <thead><tr><th>Status</th><th>Class</th><th>Meaning</th><th>Counts as observed</th></tr></thead>
-        <tbody>
-          <tr><td><strong>OK</strong></td><td><span class="chip c-ok">Market</span></td><td>Fare captured and parsed</td><td>Yes</td></tr>
-          <tr><td><strong>SOLD_OUT</strong></td><td><span class="chip c-ok">Market</span></td><td>We asked, nothing was for sale</td><td><strong>Yes</strong></td></tr>
-          <tr><td><strong>NO_SERVICE</strong></td><td><span class="chip c-ok">Market</span></td><td>No flight operates that pair</td><td>Leaves the denominator</td></tr>
-          <tr><td><strong>SOURCE_DISALLOWED</strong></td><td><span class="chip c-wn">Policy</span></td><td>We chose not to collect it</td><td>No, a gap we chose</td></tr>
-          <tr><td><strong>FETCH_FAIL</strong></td><td><span class="chip c-no">System</span></td><td>Timeout or network failure</td><td>No, counted against us</td></tr>
-          <tr><td><strong>BLOCKED</strong></td><td><span class="chip c-no">System</span></td><td>A bot wall, never bypassed</td><td>No, counted against us</td></tr>
-          <tr><td><strong>PARSE_FAIL</strong></td><td><span class="chip c-no">System</span></td><td>Fetched, page shape changed</td><td>No, counted against us</td></tr>
-        </tbody></table></div></div>
-    </div>
-
-    <div class="card" style="margin-top:16px">
-      <div class="card-h"><div><h3>Flagged fares, and why they stay in</h3>
-        <p>Flagged inside their own cell by modified Z-score on the median absolute deviation, then
-           kept. On 3 September a Delhi to Mumbai search returned ₹6,090 at the bottom and ₹24,056
-           at the top on the same day for the same seat. The dear ones are real. Deleting them
-           would be editing the market instead of measuring it.</p></div></div>
-      <div class="card-b"><div class="scroll"><table id="t-out">
-        <thead><tr><th>Route</th><th>Window</th><th>Carrier</th>
-          <th style="text-align:right">Fare</th><th style="text-align:right">Z</th></tr></thead>
-        <tbody></tbody></table></div></div>
-    </div>
-
-    <div class="sec">
-      <div class="sec-head">
-        <span class="sec-num">06</span>
-        <div><h2>We only collect where we are allowed to</h2>
-          <p>Every source is checked before collection starts. We fetch the robots.txt, hash it,
-             and store the file itself. A source not cleared today cannot be reached at all: the
-             gate fires before the browser is even launched. There is no CAPTCHA handling and no IP
-             rotation anywhere in this codebase, and the sources we could not clear are published
-             below as a gap rather than hidden.</p></div>
-      </div>
-      <div class="rail" id="rail"></div>
-    </div>
+  <div class="title"><div><h2>An empty cell always has a reason</h2>
+    <p>A sold-out flight is a fact about the market. A crashed collector is a fact about us. Every observation
+      carries one of seven statuses, and the database does not accept an eighth.</p></div></div>
+  <div class="card"><div class="card-b"><div class="scroll"><table>
+    <thead><tr><th>Status</th><th>Class</th><th>Meaning</th><th>Counts as observed</th><th class="num">Rows</th></tr></thead>
+    <tbody id="t-status"><tr><td><strong>OK</strong></td><td><span class="chip c-ok">Market</span></td><td>Fare captured and parsed</td><td>Yes</td><td class="num" data-s="OK">0</td></tr>
+<tr><td><strong>SOLD_OUT</strong></td><td><span class="chip c-ok">Market</span></td><td>We asked, nothing was for sale</td><td><strong>Yes</strong></td><td class="num" data-s="SOLD_OUT">0</td></tr>
+<tr><td><strong>NO_SERVICE</strong></td><td><span class="chip c-ok">Market</span></td><td>No flight operates that pair</td><td>Leaves the denominator</td><td class="num" data-s="NO_SERVICE">0</td></tr>
+<tr><td><strong>SOURCE_DISALLOWED</strong></td><td><span class="chip c-wn">Policy</span></td><td>We chose not to collect it</td><td>No, a gap we chose</td><td class="num" data-s="SOURCE_DISALLOWED">0</td></tr>
+<tr><td><strong>FETCH_FAIL</strong></td><td><span class="chip c-no">System</span></td><td>Timeout or network failure</td><td>No, counted against us</td><td class="num" data-s="FETCH_FAIL">0</td></tr>
+<tr><td><strong>BLOCKED</strong></td><td><span class="chip c-no">System</span></td><td>A bot wall, never bypassed</td><td>No, counted against us</td><td class="num" data-s="BLOCKED">0</td></tr>
+<tr><td><strong>PARSE_FAIL</strong></td><td><span class="chip c-no">System</span></td><td>Fetched, page shape changed</td><td>No, counted against us</td><td class="num" data-s="PARSE_FAIL">0</td></tr>
+</tbody></table></div></div></div>
+  <div class="grid g-half">
+    <div class="card"><div class="card-h"><div><h3>Why the index uses the median</h3><p id="dist-note"></p></div></div>
+      <div class="card-b flush"><div id="p-hist" class="plot"></div></div></div>
+    <div class="card"><div class="card-h"><div><h3>Unusual fares are flagged and kept</h3>
+        <p>The score is a modified Z-score inside each cell. The dear fares are real, so deleting them would edit
+          the market instead of measuring it.</p></div></div>
+      <div class="card-b"><div class="scroll" style="max-height:340px;overflow-y:auto"><table>
+        <thead><tr><th>Route</th><th>Days ahead</th><th>Carrier</th><th class="num">Fare</th><th class="num">Score</th></tr></thead>
+        <tbody id="t-out"></tbody></table></div></div></div>
   </div>
+  <div class="card"><div class="card-h"><div><h3 id="src-title">Sources</h3>
+      <p>APIx reads and hashes each robots.txt before a browser starts. It does not solve CAPTCHAs or change its IP
+        address. A source that is not cleared stays listed here as a gap.</p></div></div>
+    <div class="card-b"><div class="src" id="rail"></div></div></div>
 </section>
 
-<!-- ============================== API ============================== -->
 <section id="v-api" class="view" hidden>
-  <div class="sec" style="margin-top:26px">
-    <div class="sec-head">
-      <span class="sec-num">07</span>
-      <div><h2>Take the numbers directly</h2>
-        <p>A read API, so a statistical office or a central bank can pull the series into their own
-           systems instead of scraping this page.</p></div>
-    </div>
-
-    <div class="note"><strong>Two tiers.</strong> <code>/public</code> is open, rate limited, and
-      needs no key. A published statistical series is public information, and it is what this
-      dashboard itself reads. <code>/v1</code> is the same data with a key attached, so bulk
-      integration can be attributed, rate limited and revoked.</div>
-
-    <div class="duo">
-      <div class="card">
-        <div class="card-h"><div><h3>Authentication</h3></div></div>
-        <div class="card-b prose">
-          <pre><code>curl <b>https://apix.example.gov.in/public/apix/latest</b>
-     # open. no key. this is what the dashboard calls.
-
-curl -H "<b>Authorization: Bearer</b> apix_live_..." \
-     https://apix.example.gov.in/v1/apix/latest</code></pre>
-          <p>Keys are 256 bits of randomness, shown once at creation and stored only as a SHA-256
-             hash. A lost key gets rotated, not recovered. Scopes are enforced on the server:
-             <code>read:index</code>, <code>read:lineage</code>, <code>read:compliance</code>.</p>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-h"><div><h3>Live response</h3>
-          <p>Straight from this deployment, right now.</p></div></div>
-        <div class="card-b"><pre id="api-sample">—</pre></div>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top:16px">
-      <div class="card-h"><div><h3>Endpoints</h3>
-        <p>Every one of these also answers on <code>/public</code> without a key.</p></div></div>
-      <div class="card-b"><div class="scroll"><table>
-        <thead><tr><th>Endpoint</th><th>Scope</th><th>Returns</th></tr></thead>
+  <div class="title"><div><h2>Take the numbers directly</h2>
+    <p><code>/public</code> is open and rate limited. <code>/v1</code> returns the same data with a key, so bulk use
+      can be attributed, limited and revoked. The schema is at <a href="/docs">/docs</a>.</p></div></div>
+  <div class="grid g-half">
+    <div class="card"><div class="card-h"><div><h3>Request</h3></div></div><div class="card-b prose">
+      <pre id="api-curl"></pre>
+      <p>Keys are 256 bits of randomness. They are shown once and stored only as a SHA-256 hash, so a lost key is
+        rotated, not recovered. The server enforces the scopes <code>read:index</code>, <code>read:lineage</code>
+        and <code>read:compliance</code>.</p></div></div>
+    <div class="card"><div class="card-h"><div><h3>Live response from this server</h3></div></div>
+      <div class="card-b"><pre id="api-sample">…</pre></div></div>
+  </div>
+  <div class="card"><div class="card-h"><div><h3>Endpoints</h3><p>Each one also answers on <code>/public</code> without a key.</p></div></div>
+    <div class="card-b"><div class="scroll"><table><thead><tr><th>Endpoint</th><th>Scope</th><th>Returns</th></tr></thead>
         <tbody>
           <tr><td class="mono">/v1/apix/latest</td><td class="mono">read:index</td><td>Today's value with coverage, cell counts and grade</td></tr>
           <tr><td class="mono">/v1/apix/series?freq=</td><td class="mono">read:index</td><td>The series at daily, weekly or monthly frequency</td></tr>
@@ -303,24 +157,13 @@ curl -H "<b>Authorization: Bearer</b> apix_live_..." \
           <tr><td class="mono">/v1/compliance/report</td><td class="mono">read:compliance</td><td>Which sources were permitted, and why</td></tr>
           <tr><td class="mono">/v1/basket</td><td class="mono">read:index</td><td>Routes, windows, weights, fare specification</td></tr>
           <tr><td class="mono">/v1/methodology</td><td class="mono">read:index</td><td>The methodology document</td></tr>
-        </tbody></table></div></div>
-    </div>
-    <p style="margin-top:14px;font-size:var(--t-small);color:var(--text-3)">
-      Machine-readable schema at <a href="/docs">/docs</a>.</p>
-  </div>
+        </tbody></table></div></div></div>
 </section>
 
-<!-- ============================= ABOUT ============================= -->
 <section id="v-about" class="view" hidden>
-  <div class="sec" style="margin-top:26px">
-    <div class="sec-head">
-      <span class="sec-num">08</span>
-      <div><h2>Why this exists</h2></div>
-    </div>
-
-    <div class="duo">
-      <div class="card"><div class="card-b prose">
-        <h4 style="margin-top:0">A seat is not a bag of rice</h4>
+  <div class="title"><div><h2>How the number is built, and why</h2></div></div>
+  <div class="grid g-half">
+    <div class="card"><div class="card-b prose"><h3>A seat is not a bag of rice</h3>
         <p>Retail inflation is measured by collecting prices on a schedule. That works when the
            price of a thing is the price of a thing. Air travel enters the Consumer Price Index as
            one national figure, published once a month, at weight 0.08.</p>
@@ -329,17 +172,14 @@ curl -H "<b>Authorization: Bearer</b> apix_live_..." \
            week. We measured that spread ourselves on 3 September. Over 90% of domestic tickets are
            sold online, which is where all of that movement lives, and none of it survives a monthly
            national average.</p>
-        <h4>Thirty prices a day</h4>
+        <h3>Thirty prices a day</h3>
         <p>APIx prices six representative city pairs at five booking distances, every day, at the
            same time. Quotes are cleaned, outliers are flagged inside their own cell, and the result
            is aggregated the way a CPI elementary aggregate is built: a Jevons geometric mean across
            booking windows, then a fixed-weight arithmetic mean across routes.</p>
         <p>Every value we publish carries the coverage it was built from, a confidence grade, and a
-           path back to the bytes it came from.</p>
-      </div></div>
-
-      <div class="card"><div class="card-b prose">
-        <h4 style="margin-top:0">How the number is built</h4>
+           path back to the bytes it came from.</p></div></div>
+    <div class="card"><div class="card-b prose"><h3>How the number is built</h3>
         <pre><code>P(r,w,t) = median of the OK fares in that cell
 R(r,w,t) = P(r,w,t) / P(r,w,base)
 I(r,t)   = 100 × (R₁ × … × R_W)^(1/W)     <b>Jevons</b>
@@ -351,35 +191,21 @@ APIx(t)  = Σ ω_r × I(r,t),  Σ ω_r = 1     <b>Laspeyres-type</b></code></pre
            multiply. A doubling and a halving cancel to exactly 100. A plain average would say 125.</p>
         <p><strong>Arithmetic across routes.</strong> Each route carries a real share of what
            travellers spend, and budget shares add. Weights are currently equal and flagged
-           provisional, pending DGCA city-pair passenger data.</p>
-      </div></div>
-    </div>
-
-    <div class="card" style="margin-top:16px">
-      <div class="card-h"><div><h3>What already exists, and what it cannot tell you</h3>
-        <p>Nothing published anywhere measures airfares daily at route level.</p></div></div>
-      <div class="card-b"><div class="scroll"><table>
-        <thead><tr><th>System</th><th>Frequency</th><th>Airfare-specific</th><th>Route level</th><th>Public API</th></tr></thead>
+           provisional, pending DGCA city-pair passenger data.</p></div></div>
+  </div>
+  <div class="card"><div class="card-h"><div><h3>What already exists</h3></div></div><div class="card-b"><div class="scroll"><table><thead><tr><th>System</th><th>Frequency</th><th>Airfare-specific</th><th>Route level</th><th>Public API</th></tr></thead>
         <tbody>
           <tr><td><strong>CPI air fare item (India)</strong></td><td>Monthly</td><td>Yes</td><td>No</td><td>No</td></tr>
           <tr><td><strong>DGCA average fare</strong></td><td>Monthly</td><td>Yes</td><td>Limited</td><td>No</td></tr>
           <tr><td><strong>US BLS airline fares</strong></td><td>Monthly</td><td>Yes</td><td>No</td><td>Yes</td></tr>
           <tr><td><strong>Eurostat HICP CP0733</strong></td><td>Monthly</td><td>Yes</td><td>No</td><td>Yes</td></tr>
           <tr><td><strong>Fare-comparison apps</strong></td><td>Real time</td><td>Yes</td><td>Yes</td><td>No</td></tr>
-          <tr style="background:color-mix(in srgb, var(--beam) 9%, transparent)">
+          <tr class="us">
             <td><strong>APIx</strong></td><td><strong>Daily</strong></td><td><strong>Yes</strong></td>
             <td><strong>Yes</strong></td><td><strong>Yes</strong></td></tr>
         </tbody></table></div>
-        <p style="margin-top:12px;font-size:var(--t-small);color:var(--text-3)">A fare-comparison
-          tool is not a statistical index. No published methodology, no weights, no continuous
-          series anyone can audit.</p>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top:16px">
-      <div class="card-h"><div><h3>What is wrong with this, in our own words</h3>
-        <p>Written down here so nobody has to find it.</p></div></div>
-      <div class="card-b prose"><ul>
+    <p class="foot" style="margin-top:14px">A fare-comparison tool is not a statistical index. It has no published methodology, no weights and no continuous series that anyone can audit.</p></div></div>
+  <div class="card"><div class="card-h"><div><h3>What is wrong with this, in our own words</h3></div></div><div class="card-b prose"><ul>
         <li>Real collection started on 3 September. The longer history is generated from a
             documented model, labelled at every layer and drawn dashed. Nothing real is ever
             computed from it.</li>
@@ -394,28 +220,10 @@ APIx(t)  = Σ ω_r × I(r,t),  Σ ω_r = 1     <b>Laspeyres-type</b></code></pre
             treatment is a seven-day moving average published alongside the raw series.</li>
         <li>The brief asks for a 30-day backtest against DGCA monthly average fares. We do not hold
             that dataset. The hand-checked panel is a substitute, not an equivalent.</li>
-      </ul></div>
-    </div>
-  </div>
+      </ul></div></div>
 </section>
 
-<p class="foot">
-  APIx · Real-time Airfare Price Index for India · SIH26056 · Ministry of Statistics and Programme Implementation<br>
-  Method version 0.1 · route weights provisional · generated history labelled and drawn dashed ·
-  every published value traces to a stored payload hash
-</p>
-
+<p class="foot">Method version 0.1. Route weights are provisional. Generated history is labelled and drawn dashed.</p>
 </main>
-
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Cell provenance" aria-hidden="true">
-  <div class="drawer-h">
-    <div><h3 id="dr-title">—</h3><p id="dr-sub">—</p></div>
-    <button class="x" id="dr-close" aria-label="Close">×</button>
-  </div>
-  <div class="drawer-b" id="dr-body"></div>
-</aside>
-
-<script src="app.js"></script>
 </body>
 </html>

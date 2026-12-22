@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="alternate icon" href="favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="vendor/fonts.css">
 <link rel="stylesheet" href="app.css">
 <title>Operator — APIx</title>
 <script src="vendor/echarts.min.js"></script>
@@ -15,11 +13,7 @@
 <body>
 <header class="mast"><div class="mast-in">
   <a class="logo" href="/">
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M2 17.5 22 6.2M2 17.5l4.4.9 3.1-2M22 6.2l-3.6-1.8-4.2 2.4M9 20.6l1.9-3.4"
-            stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="12" cy="12" r="10.2" stroke="currentColor" stroke-width="1.1" opacity=".28"/>
-    </svg><b>APIx</b><span>Operator</span></a>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 15.6v-2L13.6 8.700V3.500a1.600 1.600 0 0 0-3.200 0v5.200l-7.900 4.900v2l7.900-2.400v5.200l-2.200 1.600v1.500l3.800-1.100 3.800 1.100V20l-2.200-1.600v-5.200z"/></svg><b>APIx</b><span>Operator</span></a>
   <nav class="tabs"><button onclick="location.href='/'">Dashboard</button></nav>
   <div class="status">
     <span><span class="beacon"></span></span>
@@ -27,7 +21,7 @@
     <span>next run <b id="countdown">—</b></span>
     <form method="post" action="/auth/logout" style="display:inline">
       <button class="go" style="padding:6px 12px;border-radius:6px;border:1px solid var(--edge);
-        background:var(--surface-2);color:var(--text-2);font-size:12px;cursor:pointer">Sign out</button>
+        background:var(--surface-2);color:var(--text-2);font-size:13px;cursor:pointer">Sign out</button>
     </form>
   </div>
 </div></header>
@@ -70,14 +64,12 @@
         <p>Shown once, here. Only a SHA-256 of it is stored, so it cannot be recovered later.</p></div></div>
       <div class="card-b">
         <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
-          <div style="flex:2 1 220px"><label style="font-family:var(--mono);font-size:9.5px;
-            letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);display:block;
+          <div style="flex:2 1 220px"><label style="font-size:13px;color:var(--text-3);display:block;
             margin-bottom:6px">Label</label>
             <input id="k-label" placeholder="Reserve Bank of India — research"
               style="width:100%;padding:9px 12px;border-radius:7px;border:1px solid var(--edge);
               background:var(--ink-2);color:var(--text);font-family:var(--face)"></div>
-          <div style="flex:1 1 140px"><label style="font-family:var(--mono);font-size:9.5px;
-            letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);display:block;
+          <div style="flex:1 1 140px"><label style="font-size:13px;color:var(--text-3);display:block;
             margin-bottom:6px">Scopes</label>
             <select id="k-scopes" style="width:100%;padding:9px 12px;border-radius:7px;
               border:1px solid var(--edge);background:var(--ink-2);color:var(--text);

@@ -55,7 +55,7 @@ async function loadRuns() {
   const d = await api("/console/api/runs?limit=20");
   const cls = s => s === "OK" ? "c-ok" : s === "FAILED" ? "c-no" : "c-wn";
   document.querySelector("#t-runs tbody").innerHTML = d.runs.length
-    ? d.runs.map(r => `<tr><td class="mono" style="font-size:11.5px">${when(r.started_at)}</td>
+    ? d.runs.map(r => `<tr><td class="mono" style="font-size:13px">${when(r.started_at)}</td>
         <td>${r.observation_date}</td><td>${r.trigger}</td>
         <td><span class="chip ${cls(r.status)}">${r.status}</span></td>
         <td class="num">${r.cells_ok} / ${r.cells_attempted}</td>
@@ -68,9 +68,9 @@ async function loadKeys() {
   const tb = document.querySelector("#t-keys tbody");
   tb.innerHTML = d.keys.length ? d.keys.map(k => `<tr>
       <td><strong>${k.label}</strong>${k.organisation
-        ? `<br><span style="color:var(--text-3);font-size:11.5px">${k.organisation}</span>` : ""}</td>
-      <td class="mono" style="font-size:11.5px">${k.prefix}…</td>
-      <td class="mono" style="font-size:10.5px">${k.scopes}</td>
+        ? `<br><span style="color:var(--text-3);font-size:13px">${k.organisation}</span>` : ""}</td>
+      <td class="mono" style="font-size:13px">${k.prefix}…</td>
+      <td class="mono" style="font-size:13px">${k.scopes}</td>
       <td class="num">${num(k.request_count)}</td>
       <td><span class="chip ${k.status === "active" ? "c-ok" : "c-mt"}">${k.status}</span></td>
       <td>${k.revoked_at ? "" :
@@ -90,9 +90,9 @@ async function loadLog() {
   const d = await api("/console/api/access-log?limit=80");
   document.querySelector("#t-log tbody").innerHTML = d.entries.length
     ? d.entries.map(e => `<tr>
-        <td class="mono" style="font-size:11px">${when(e.at_utc)}</td>
+        <td class="mono" style="font-size:13px">${when(e.at_utc)}</td>
         <td>${e.label || '<span style="color:var(--text-3)">unrecognised key</span>'}</td>
-        <td class="mono" style="font-size:11px">${e.path}</td>
+        <td class="mono" style="font-size:13px">${e.path}</td>
         <td><span class="chip ${e.status_code < 400 ? "c-ok" : "c-no"}">${e.status_code}</span></td>
       </tr>`).join("")
     : `<tr><td colspan="4" style="color:var(--text-3)">No API calls recorded yet.</td></tr>`;
@@ -116,7 +116,7 @@ $("mint").onclick = async () => {
     const r = await post("/console/api/keys", { label, scopes: $("k-scopes").value });
     const box = $("newkey");
     box.innerHTML = `<strong>Copy this now — it cannot be shown again.</strong>
-      <div style="font-family:var(--mono);font-size:12.5px;color:var(--clear);
+      <div style="font-family:var(--mono);font-size:13px;color:var(--clear);
         word-break:break-all;margin-top:8px">${r.key}</div>`;
     box.hidden = false;
     $("k-label").value = "";
