@@ -2,7 +2,7 @@
 # source_id: cleartrip
 # url: https://www.cleartrip.com/robots.txt
 # http_status: 200
-# fetched_at_utc: 2026-12-22T20:33:09.776881+00:00
+# fetched_at_utc: 2026-12-23T09:04:05.235664+00:00
 # sha256: c77523bb18d116531cff2103e01791fe55388df5fa43214e61b2e0772dab05af
 # --------------- verbatim robots.txt below ---------------
 User-agent: *

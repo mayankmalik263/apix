@@ -1,6 +1,6 @@
 {
   "checked_on": "2026-12-23",
-  "generated_at_utc": "2026-12-22T20:33:09.987278+00:00",
+  "generated_at_utc": "2026-12-23T09:04:20.433475+00:00",
   "user_agent": "APIx-Research/0.1 (SIH26056 airfare price index; contact: mayankmalik.13857@stu.upes.ac.in)",
   "results": [
     {
@@ -54,12 +54,12 @@
       "kind": "airline",
       "robots_url": "https://www.akasaair.com/robots.txt",
       "fare_path": "/",
-      "verdict": "BLOCKED",
-      "reason": "robots.txt returned HTTP 403",
+      "verdict": "PERMITTED",
+      "reason": "robots.txt allows /",
       "checked_on": "2026-12-23",
-      "http_status": 403,
-      "robots_sha256": "be18aa476c37f47ac3a51926599b91b5d550b3b104554b9ccf728c93d2988b8d",
-      "path_allowed": null,
+      "http_status": 200,
+      "robots_sha256": "12146b31d55b1a0a51ea2bfe912690b0145a77ba12a8da7f251791f30484ac9d",
+      "path_allowed": true,
       "crawl_delay": null,
       "evidence_file": "compliance/evidence/2026-12-23_akasa_robots.txt"
     },
@@ -159,14 +159,14 @@
       "kind": "ota",
       "robots_url": "https://www.goibibo.com/robots.txt",
       "fare_path": "/flights",
-      "verdict": "PERMITTED",
-      "reason": "robots.txt allows /flights",
+      "verdict": "BLOCKED",
+      "reason": "could not fetch robots.txt: ReadTimeout. NOT proof of a bot wall -- may be network. Re-run to confirm.",
       "checked_on": "2026-12-23",
-      "http_status": 200,
-      "robots_sha256": "d4b698957d7e26ca4017526f5d2e2bac6eef563c74c9369a5b8350d38444361f",
-      "path_allowed": true,
+      "http_status": null,
+      "robots_sha256": null,
+      "path_allowed": null,
       "crawl_delay": null,
-      "evidence_file": "compliance/evidence/2026-12-23_goibibo_robots.txt"
+      "evidence_file": null
     }
   ]
 }
