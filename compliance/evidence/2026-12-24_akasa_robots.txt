@@ -1,0 +1,13 @@
+# APIx compliance evidence
+# source_id: akasa
+# url: https://www.akasaair.com/robots.txt
+# http_status: 200
+# fetched_at_utc: 2026-12-23T20:09:43.181570+00:00
+# sha256: 12146b31d55b1a0a51ea2bfe912690b0145a77ba12a8da7f251791f30484ac9d
+# --------------- verbatim robots.txt below ---------------
+User-Agent: Googlebot
+Allow: /
+
+User-Agent: *
+Allow: /
+
