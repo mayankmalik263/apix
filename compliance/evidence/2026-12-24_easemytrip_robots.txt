@@ -2,7 +2,7 @@
 # source_id: easemytrip
 # url: https://www.easemytrip.com/robots.txt
 # http_status: 200
-# fetched_at_utc: 2026-12-23T20:10:14.659700+00:00
+# fetched_at_utc: 2026-12-24T09:15:50.542142+00:00
 # sha256: f9a6152bc020e228d9f57e2fe6e311a6aac0f62c21de0fef55e876eadc3c7233
 # --------------- verbatim robots.txt below ---------------
 User-Agent: *
