@@ -1,6 +1,6 @@
 {
   "checked_on": "2026-12-25",
-  "generated_at_utc": "2026-12-24T20:14:19.485839+00:00",
+  "generated_at_utc": "2026-12-25T09:27:45.522572+00:00",
   "user_agent": "APIx-Research/0.1 (SIH26056 airfare price index; contact: mayankmalik.13857@stu.upes.ac.in)",
   "results": [
     {
@@ -58,7 +58,7 @@
       "reason": "robots.txt returned HTTP 403",
       "checked_on": "2026-12-25",
       "http_status": 403,
-      "robots_sha256": "f52ea59c31d000517407fc0e8089876783cb7b403d1db63506bb71acb9234df3",
+      "robots_sha256": "9fdee1b302490b52432413262c13e11d57a03c5ee36ee9d0804adc009c737c7a",
       "path_allowed": null,
       "crawl_delay": null,
       "evidence_file": "compliance/evidence/2026-12-25_akasa_robots.txt"
