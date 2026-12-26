@@ -2,7 +2,7 @@
 # source_id: ixigo
 # url: https://www.ixigo.com/robots.txt
 # http_status: 403
-# fetched_at_utc: 2026-12-25T20:06:06.947580+00:00
+# fetched_at_utc: 2026-12-26T09:00:11.526263+00:00
 # sha256: 53eeb9c643abe7c3782cd688f723416ce5313fff26a8fcc3c7f89ff0f04089a7
 # --------------- verbatim robots.txt below ---------------
 <!DOCTYPE html>
