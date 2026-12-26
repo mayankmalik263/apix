@@ -1,0 +1,55 @@
+# APIx compliance evidence
+# source_id: ixigo
+# url: https://www.ixigo.com/robots.txt
+# http_status: 403
+# fetched_at_utc: 2026-12-26T19:04:43.100255+00:00
+# sha256: 53eeb9c643abe7c3782cd688f723416ce5313fff26a8fcc3c7f89ff0f04089a7
+# --------------- verbatim robots.txt below ---------------
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oops...access denied!</title>
+    <style>
+        body{margin:0}.body_wrapper{font-family:Arial,sans-serif;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;margin:0}.heading{color:#333;margin:0;padding:0;font-size:1.5em;margin-top:30px}.para{color:#666;font-size:1em}.error_img{width:100%;max-width:560px;height:auto;max-height:60vh}@media screen and (max-width:600px){.body_wrapper{box-sizing:border-box;padding:0 10px}}
+    </style>
+</head>
+<body>
+    <div class="body_wrapper">
+        <!-- To use a hosted image instead, replace this <svg> with:
+             <img src="YOUR_IMAGE_URL" class="error_img" alt="Access denied"> -->
+        <svg class="error_img" viewBox="0 0 640 340" role="img" aria-label="403 access denied" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9DA"/><stop offset="1" stop-color="#FFF9F5"/></linearGradient>
+                <linearGradient id="sign" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9238"/><stop offset="1" stop-color="#F56A00"/></linearGradient>
+                <pattern id="stripe" width="44" height="22" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><path fill="#fff" d="M0 0h44v22H0z"/><path fill="#FC790D" d="M0 0h22v22H0z"/></pattern>
+            </defs>
+            <path d="M40 312C10 230 50 120 140 80S300 40 380 32s180 30 214 120 20 130 4 160z" fill="url(#sky)"/>
+            <path d="M70 312V206h34v-26h36v44h26v-62h40v84h30v-50h38v116zM372 312V190h36v-46h38v70h28v-36h40v60h32v74z" fill="#FBD9C3" opacity=".6"/>
+            <g fill="#fff"><path transform="translate(190 0)scale(.75)" d="M70 108a14 14 0 0 1 4-27 22 22 0 0 1 42-5 17 17 0 0 1 14 32z"/><path transform="translate(131 42)scale(.75)" d="M536 146a11 11 0 0 1 2-22 18 18 0 0 1 34-3 13 13 0 0 1 10 25z"/></g>
+            <path d="M392 62q50-34 98-24" fill="none" stroke="#FC790D" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round"/>
+            <path transform="translate(512 42) rotate(100) scale(1.5)" fill="#2D3748" d="M0-13c1.5 0 2.2 2 2.2 4v5L13 3v3L2.2 3v6L5.5 12v2L0 12.5-5.5 14v-2L-2.2 9V3L-13 6V3L-2.2-4v-5c0-2 .7-4 2.2-4z"/>
+            <path d="M20 312h600" stroke="#2D3748" stroke-width="4" stroke-linecap="round"/>
+            <g fill="none" stroke="#2D3748" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M190 236V104L120 194H214"/>
+                <path d="M440 104H504L467 152A42 42 0 1 1 431 216"/>
+            </g>
+            <circle cx="320" cy="170" r="80" fill="url(#sign)"/>
+            <circle cx="320" cy="170" r="69" fill="none" stroke="#fff" stroke-width="5"/>
+            <rect x="274" y="156" width="92" height="28" rx="6" fill="#fff"/>
+            <path d="M534 262h12v50h-12z" fill="#4A5568"/>
+            <rect x="74" y="250" width="476" height="22" rx="5" fill="url(#stripe)" stroke="#2D3748" stroke-width="3"/>
+            <rect x="56" y="234" width="42" height="78" rx="6" fill="#2D3748"/>
+            <circle cx="77" cy="261" r="9" fill="#fff"/><circle cx="77" cy="261" r="5" fill="#E53E3E"/>
+            <path d="M68 286h18M68 295h18" stroke="#718096" stroke-width="3" stroke-linecap="round"/>
+            <path d="M571 262v-22h18v22" fill="none" stroke="#4A5568" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="560" y="258" width="40" height="48" rx="6" fill="#FC790D"/>
+            <path d="M572 266v32M588 266v32" stroke="#FFB27A" stroke-width="3" stroke-linecap="round"/>
+            <g fill="#2D3748"><circle cx="569" cy="308" r="4"/><circle cx="591" cy="308" r="4"/></g>
+        </svg>
+        <h1 class="heading">Oops...access denied!</h1>
+        <p class="para">You don't have permission to view this page. If you think this is a mistake, please contact support.</p>
+    </div>
+</body>
+</html>

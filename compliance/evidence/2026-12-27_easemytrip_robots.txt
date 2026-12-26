@@ -1,0 +1,40 @@
+# APIx compliance evidence
+# source_id: easemytrip
+# url: https://www.easemytrip.com/robots.txt
+# http_status: 200
+# fetched_at_utc: 2026-12-26T19:04:40.930637+00:00
+# sha256: f9a6152bc020e228d9f57e2fe6e311a6aac0f62c21de0fef55e876eadc3c7233
+# --------------- verbatim robots.txt below ---------------
+User-Agent: *
+Disallow: /cgi-bin/
+Disallow: /admin/
+Disallow: /test/
+Disallow: /cheap_flights/
+Disallow: /cheap-flights/
+Disallow: /flight-search/listing*
+Disallow: /hotel-new/*
+Disallow: /TrainListInfo/
+Disallow: /TrainInfo/
+Disallow: /trainService/
+Disallow: /holiday_packages/
+Disallow: /international_airlines/
+Disallow: /Packages/
+Disallow: /static/
+Disallow: /holiday-query/
+Disallow: /trains/
+Disallow: /guides/
+Disallow: /aviator/
+Disallow: /lottery/
+Disallow: /sports/
+Disallow: /apps/
+Disallow: /games/
+Disallow: /yono/
+Disallow: /slot/
+Disallow: /casino/
+Disallow: /live/
+Disallow: /*/?e=
+Disallow: /*/htl-in-
+Disallow: *?appcode=
+Disallow: /*?__sta=
+Sitemap: https://www.easemytrip.com/sitemap.xml
+Sitemap: https://www.easemytrip.com/charters/sitemap.xml
