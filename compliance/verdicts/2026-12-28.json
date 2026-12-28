@@ -1,6 +1,6 @@
 {
   "checked_on": "2026-12-28",
-  "generated_at_utc": "2026-12-27T19:05:30.984064+00:00",
+  "generated_at_utc": "2026-12-28T10:16:50.569330+00:00",
   "user_agent": "APIx-Research/0.1 (SIH26056 airfare price index; contact: mayankmalik.13857@stu.upes.ac.in)",
   "results": [
     {
@@ -58,7 +58,7 @@
       "reason": "robots.txt returned HTTP 403",
       "checked_on": "2026-12-28",
       "http_status": 403,
-      "robots_sha256": "c1018f32cd4eb34c900aee6c4b9f650b251c11768065343c1471e8cae19375b5",
+      "robots_sha256": "a6ec54ae5c6fb22813f026717405d219969d0699766b8dd181837141e35e5bd8",
       "path_allowed": null,
       "crawl_delay": null,
       "evidence_file": "compliance/evidence/2026-12-28_akasa_robots.txt"
@@ -118,7 +118,7 @@
       "reason": "robots.txt allows /flights",
       "checked_on": "2026-12-28",
       "http_status": 200,
-      "robots_sha256": "f9a6152bc020e228d9f57e2fe6e311a6aac0f62c21de0fef55e876eadc3c7233",
+      "robots_sha256": "89311e7f9e78ced08dfba932cf7cc43bc6ab7fb9d4b7a327489825c78c3ce2ce",
       "path_allowed": true,
       "crawl_delay": null,
       "evidence_file": "compliance/evidence/2026-12-28_easemytrip_robots.txt"
